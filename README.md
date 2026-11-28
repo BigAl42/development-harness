@@ -28,7 +28,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 | 2 Engineering | Coding principles, quality gates, domain logic first, integration path, CLI agent friendly |
 | 3 Cross-product | Sharing/web push privacy, mobile web shell, DESIGN.md |
 | 4 UI patterns | View navigation/drilldowns, CRUD completeness, user action feedback |
-| 5 Process | Consumer integration, authoring project rules, OKF workflow |
+| 5 Process | Consumer integration, authoring project rules, OKF workflow, Harness2 proposals |
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
@@ -62,6 +62,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Artifact | Path |
 |----------|------|
 | Consumer Integration | `okf/guides/consumer-integration.md` |
+| Consumer Cursor Policy | `okf/guides/consumer-cursor-policy.md` |
 | Applying DESIGN.md | `okf/guides/design-md-application.md` |
 | Authoring Project Rules | `okf/guides/authoring-project-rules.md` |
 | Living Project Summary | `okf/guides/living-project-summary.md` |
@@ -70,6 +71,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
 | Skill: project rules | `.apm/skills/authoring-project-rules/` |
 | Skill: maintain package | `.apm/skills/harness-rules/` |
+| Skill: Harness2 proposal | `.apm/skills/harness2-improvement-proposal/` |
 
 All documentation in this package is **English**.
 
@@ -92,7 +94,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.7.1   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```

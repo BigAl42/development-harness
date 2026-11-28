@@ -2,6 +2,7 @@
 
 ## 2026-11-28
 
+* **Release v0.7.1**: Harness2 loop — concept, playbook, skill `harness2-improvement-proposal`; guide `consumer-cursor-policy` (deploy strategies A/B)
 * **Release v0.7.0**: UI pattern rules (view navigation, CRUD, feedback, integration path, CLI). Guides: authoring-project-rules, living-project-summary, ship-user-visible-changes. Tier model; sharpened quality-gates, agent-principles, mobile-web-shell, domain-logic-first.
 
 ## 2026-08-16

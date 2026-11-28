@@ -9,6 +9,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 # Concepts
 
 * [Harness Rules — Model](concepts/harness-rules-model.md) - Harness rules vs. project rules vs. deploy targets
+* [Harness2 — Improvement Loop](concepts/harness2-improvement-loop.md) - Feedback from consumer work into the package
 
 # Harness Rules
 
@@ -35,10 +36,12 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 
 * [Applying OKF v0.2](guides/okf-v0.2-application.md) - OKF spec + harness rules workflow
 * [Consumer Integration](guides/consumer-integration.md) - Add this package to a consumer repo via APM
+* [Consumer Cursor Policy](guides/consumer-cursor-policy.md) - Strategy A vs B (commit deploy vs install-on-clone)
 * [Applying DESIGN.md](guides/design-md-application.md) - Create/maintain consumer DESIGN.md
 * [Authoring Project Rules](guides/authoring-project-rules.md) - Local rules without harness dupes
 * [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
+* [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
 
 # Reference
 

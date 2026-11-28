@@ -53,3 +53,4 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `integrating-development-harness` | `.apm/skills/integrating-development-harness/` | Wire this package into a consumer repo |
 | `authoring-design-md` | `.apm/skills/authoring-design-md/` | Create/update consumer root DESIGN.md |
 | `authoring-project-rules` | `.apm/skills/authoring-project-rules/` | Consumer `.mdc` without harness dupes |
+| `harness2-improvement-proposal` | `.apm/skills/harness2-improvement-proposal/` | Draft harness package improvements after tasks |

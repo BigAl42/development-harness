@@ -28,7 +28,7 @@ curl -sSL https://aka.ms/apm-unix | sh   # if APM CLI missing
 Pin a released tag (prefer SemVer for reproducibility; `latest` tracks the tip):
 
 ```text
-BigAl42/development-harness#v0.7.0
+BigAl42/development-harness#v0.7.1
 # or: BigAl42/development-harness#latest
 ```
 
@@ -43,7 +43,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.0
+    - BigAl42/development-harness#v0.7.1
   mcp: []
 ```
 
@@ -115,10 +115,14 @@ After install, compare local `.cursor/rules/` and `AGENTS.md` to harness rules.
 - Feature branch + PR: harness dep added, local rules deduped, what stayed project-local  
 - Do not invent product features as part of integration  
 - New harness-facing docs and commits in **English**
+- Choose deploy **Strategy A or B** — [Consumer Cursor Policy](/guides/consumer-cursor-policy.md)
+- After a **large** agent-config or harness upgrade PR: optional skill `harness2-improvement-proposal` → `docs/harness-proposals/`
 
 ## Related
 
 - Skill: `integrating-development-harness` (agent workflow)  
 - Skill: `authoring-design-md` (visual identity file)  
+- Skill: `harness2-improvement-proposal` (package feedback loop)  
+- [Consumer Cursor Policy](/guides/consumer-cursor-policy.md)  
 - [Harness Deployment](/reference/harness-deployment.md)  
 - [Harness Rules — Model](/concepts/harness-rules-model.md)
