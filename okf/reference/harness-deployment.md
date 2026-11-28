@@ -74,7 +74,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.0
+    - BigAl42/development-harness#v0.7.1
   mcp: []
 ```
 

@@ -32,7 +32,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.7.0)
+## Harness rules (v0.7.1)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
