@@ -28,7 +28,7 @@ curl -sSL https://aka.ms/apm-unix | sh   # if APM CLI missing
 Pin a released tag (prefer SemVer for reproducibility; `latest` tracks the tip):
 
 ```text
-BigAl42/development-harness#v0.6.0
+BigAl42/development-harness#v0.7.0
 # or: BigAl42/development-harness#latest
 ```
 
@@ -43,7 +43,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.6.0
+    - BigAl42/development-harness#v0.7.0
   mcp: []
 ```
 

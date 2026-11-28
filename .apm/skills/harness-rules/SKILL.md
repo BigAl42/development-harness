@@ -26,7 +26,9 @@ To **add this package to another repo**, use skill `integrating-development-harn
 2. **APM:** `.apm/instructions/*.instructions.md`
 3. **Targets:** `.cursor/rules/`, `.github/instructions/` (generated via `apm install`)
 
-See [Harness Rules — Model](/okf/concepts/harness-rules-model.md).
+See [Harness Rules — Model](/okf/concepts/harness-rules-model.md) for tiers (meta → engineering → UI patterns → process).
+
+v0.7 adds: view navigation/drilldowns, CRUD completeness, user feedback, integration path verification, CLI agent friendly.
 
 All bundle text is English — see [English Language](/okf/harness-rules/english-language.md).
 

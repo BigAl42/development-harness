@@ -22,9 +22,11 @@ For mobile web apps and Homescreen PWAs (especially iOS Safari).
 
 ## Fixed overlays
 
-Render tab bars, sheet menus, and similar **fixed** overlays with a portal to `document.body` (e.g. `createPortal(..., document.body)`).
+Render tab bars, sheet menus, and similar **fixed** overlays at the document root — use your framework’s portal/teleport pattern so fixed positioning is not trapped inside transformed or filtered ancestors.
 
 `position: fixed` inside ancestors with `backdrop-blur`, `filter`, or `transform` is positioned relative to that ancestor on iOS — UI state may toggle while the overlay stays invisible.
+
+*Example (React):* `createPortal(..., document.body)` — other stacks use equivalent root portals.
 
 ## Safe areas and layout
 

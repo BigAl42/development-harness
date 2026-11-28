@@ -29,6 +29,8 @@ Put domain math and projections in library modules **without** database, network
 
 For new KPIs or CTAs driven by numbers: implement calculation + tests first, then wire UI. Do not ship display-only text that claims a metric the lib does not compute.
 
+Close the primary product gap (data quality, savings rate, checklist) before optional “nice to have” wealth or cosmetic metrics that do not fix the core gap.
+
 ## Parallel modules
 
 When the product has parallel domains, keep core libs free of cross-imports except deliberate UI or application-layer bridges.

@@ -59,6 +59,34 @@ A **Cursor rule** (`.mdc`) is a **deploy target**, not the definition.
 3. Harness rules (this package)
 4. General best practices
 
+## Tiers (technology-agnostic)
+
+| Tier | Purpose | Examples |
+|------|---------|----------|
+| 1 | Agent meta | instruction following, communication, English |
+| 2 | Engineering | coding principles, quality gates, domain logic first, integration path |
+| 3 | Cross-product | sharing privacy, mobile shell, DESIGN.md |
+| 4 | UI patterns | drilldowns, CRUD completeness, user feedback |
+| 5 | Process | consumer integration, authoring project rules, OKF workflow |
+
+Normative rule text avoids framework and vendor names. One-line examples belong in guides or a **Boundary** section.
+
+## Boundary checklist (per harness rule)
+
+- State what stays in the consumer: commands, paths, collection names, locale
+- Do not embed stack-specific APIs in the normative bullets
+- Use `sources:` in OKF frontmatter when generalized from a project rule
+
+## Harness + project rule pair
+
+| Harness (generated) | Project (local) |
+|-------------------|-----------------|
+| `quality-gates` | `quality-gates-<project>.mdc` with test/build commands |
+| `mobile-web-shell` | shell components, tenant label, globs |
+| `view-navigation-and-drilldowns` | router enum, role names, currency format |
+
+See [Authoring Project Rules](/guides/authoring-project-rules.md).
+
 ## Related
 
 - [Harness Deployment](/reference/harness-deployment.md)

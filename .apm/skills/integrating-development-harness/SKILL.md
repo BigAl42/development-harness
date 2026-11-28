@@ -21,7 +21,7 @@ Follow the playbook [Consumer Integration](/okf/guides/consumer-integration.md) 
 
 1. Ensure APM CLI: `curl -sSL https://aka.ms/apm-unix | sh` if `apm` missing  
 2. Create/update root `apm.yml`:
-   - `dependencies.apm`: `BigAl42/development-harness#v0.6.0` (or newer tag the user names)
+   - `dependencies.apm`: `BigAl42/development-harness#v0.7.0` (or newer tag the user names)
    - Default `targets: [cursor]` unless the user asks for more harnesses  
 3. Run `apm install`, then `apm compile --validate`, then `apm compile`  
 4. Commit `apm.yml` and `apm.lock.yaml`  
@@ -47,3 +47,4 @@ User instruction > consumer project rules / `AGENTS.md` > harness rules > best p
 - Skill `authoring-design-md` — consumer `DESIGN.md`  
 - [Harness Deployment](/okf/reference/harness-deployment.md)  
 - Skill `harness-rules` — authoring/maintaining the harness package itself
+- Skill `authoring-project-rules` — consumer `.mdc` without dupes

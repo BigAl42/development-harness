@@ -25,12 +25,20 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Web Push Privacy](harness-rules/web-push-privacy.md) - No broadcast push; secrets hygiene
 * [Mobile Web Shell](harness-rules/mobile-web-shell.md) - Portals, safe areas, touch/input defaults
 * [DESIGN.md Visual Identity](harness-rules/design-md.md) - Google Labs DESIGN.md for UI work
+* [View Navigation and Drilldowns](harness-rules/view-navigation-and-drilldowns.md) - Read-only views, drilldown UX
+* [Interactive CRUD Completeness](harness-rules/interactive-crud-completeness.md) - Create implies edit and delete
+* [User Action Feedback](harness-rules/user-action-feedback.md) - No silent UI actions
+* [Integration Path Verification](harness-rules/integration-path-verification.md) - E2E product path before ship
+* [CLI Agent Friendly](harness-rules/cli-agent-friendly.md) - JSON, exit codes, idempotency
 
 # Guides
 
 * [Applying OKF v0.2](guides/okf-v0.2-application.md) - OKF spec + harness rules workflow
 * [Consumer Integration](guides/consumer-integration.md) - Add this package to a consumer repo via APM
 * [Applying DESIGN.md](guides/design-md-application.md) - Create/maintain consumer DESIGN.md
+* [Authoring Project Rules](guides/authoring-project-rules.md) - Local rules without harness dupes
+* [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
+* [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 
 # Reference
 

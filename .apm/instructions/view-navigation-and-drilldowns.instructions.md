@@ -1,0 +1,12 @@
+---
+applyTo: "**/*.{tsx,jsx,vue,svelte},**/App.*,**/routes/**,**/views/**,**/pages/**"
+description: "Harness Rule: Read-only vs mutation views, domain aggregation, explicit drilldown navigation"
+harnessRule: view-navigation-and-drilldowns
+source: okf/harness-rules/view-navigation-and-drilldowns.md
+---
+
+# Harness Rule: View Navigation and Drilldowns
+
+Read-only views do not mutate. Aggregations live in the domain layer. Drilldowns use explicit controls and dedicated view state — not row-click traps or nested overlays. Wire new views completely; back returns to business context.
+
+Source: `okf/harness-rules/view-navigation-and-drilldowns.md`

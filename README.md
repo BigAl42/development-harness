@@ -20,35 +20,56 @@ okf/harness-rules/     ← definition (Harness Rule, harness-agnostic)
 
 Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.md)
 
-## Harness rules (v0.6.0)
+## Tiers (technology-agnostic)
 
-| Harness Rule | File | APM `applyTo` |
-|--------------|------|---------------|
+| Tier | Examples |
+|------|----------|
+| 1 Agent meta | English, instruction following, communication, context, agent principles |
+| 2 Engineering | Coding principles, quality gates, domain logic first, integration path, CLI agent friendly |
+| 3 Cross-product | Sharing/web push privacy, mobile web shell, DESIGN.md |
+| 4 UI patterns | View navigation/drilldowns, CRUD completeness, user action feedback |
+| 5 Process | Consumer integration, authoring project rules, OKF workflow |
+
+Pin **one release tag** per consumer repo so agents stay consistent.
+
+## Harness rules (v0.7.0)
+
+| Harness Rule | File | APM `applyTo` (summary) |
+|--------------|------|-------------------------|
 | Agent Principles | `okf/harness-rules/agent-principles.md` | (skill) |
-| **English Language** | `okf/harness-rules/english-language.md` | `**` |
+| English Language | `okf/harness-rules/english-language.md` | `**` |
 | Instruction Following | `okf/harness-rules/instruction-following.md` | `**` |
 | Communication | `okf/harness-rules/communication.md` | `**` |
 | Coding Principles | `okf/harness-rules/coding-principles.md` | `**` |
 | Context Reasoning | `okf/harness-rules/context-reasoning.md` | `**` |
 | Quality Gates (template) | `okf/harness-rules/quality-gates.md` | `**` |
 | OKF Knowledge Workflow | `okf/harness-rules/okf-knowledge-workflow.md` | `okf/**` |
-| Domain Logic First | `okf/harness-rules/domain-logic-first.md` | `**/lib/**`, scripts tests |
+| Domain Logic First | `okf/harness-rules/domain-logic-first.md` | lib + test scripts |
 | Sharing Privacy | `okf/harness-rules/sharing-privacy.md` | acl / invite / membership |
 | Web Push Privacy | `okf/harness-rules/web-push-privacy.md` | push / SW / notifications |
 | Mobile Web Shell | `okf/harness-rules/mobile-web-shell.md` | tsx/jsx/css / shell / nav |
 | DESIGN.md Visual Identity | `okf/harness-rules/design-md.md` | DESIGN.md + UI/CSS |
+| View Navigation and Drilldowns | `okf/harness-rules/view-navigation-and-drilldowns.md` | routes / views |
+| Interactive CRUD Completeness | `okf/harness-rules/interactive-crud-completeness.md` | UI components |
+| User Action Feedback | `okf/harness-rules/user-action-feedback.md` | UI components |
+| Integration Path Verification | `okf/harness-rules/integration-path-verification.md` | `**` |
+| CLI Agent Friendly | `okf/harness-rules/cli-agent-friendly.md` | CLI paths |
 
-**Project rules** (domain modules, stack-specific paths, collection names) stay in the target repo and complement harness rules. Product visual tokens live in the consumer’s root **`DESIGN.md`**.
+**Project rules** (domain, stack, commands) stay in the consumer repo. Pair via [Authoring Project Rules](okf/guides/authoring-project-rules.md). Product visual tokens live in the consumer’s root **`DESIGN.md`**.
 
-### Guides & skills
+### Guides and skills
 
 | Artifact | Path |
 |----------|------|
-| Consumer Integration (playbook) | `okf/guides/consumer-integration.md` |
-| Applying DESIGN.md (playbook) | `okf/guides/design-md-application.md` |
-| Skill: integrate into a consumer repo | `.apm/skills/integrating-development-harness/` |
-| Skill: author consumer DESIGN.md | `.apm/skills/authoring-design-md/` |
-| Skill: author/maintain this package | `.apm/skills/harness-rules/` |
+| Consumer Integration | `okf/guides/consumer-integration.md` |
+| Applying DESIGN.md | `okf/guides/design-md-application.md` |
+| Authoring Project Rules | `okf/guides/authoring-project-rules.md` |
+| Living Project Summary | `okf/guides/living-project-summary.md` |
+| Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
+| Skill: integrate consumer | `.apm/skills/integrating-development-harness/` |
+| Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
+| Skill: project rules | `.apm/skills/authoring-project-rules/` |
+| Skill: maintain package | `.apm/skills/harness-rules/` |
 
 All documentation in this package is **English**.
 
@@ -64,8 +85,6 @@ Pinned harnesses for this package (see `targets:` in `apm.yml`): Cursor, Claude,
 
 ## Consumer project
 
-Prefer the playbooks and skills above. Minimal pin:
-
 ```yaml
 name: my-app
 version: 0.0.0
@@ -73,7 +92,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.6.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.7.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
@@ -99,6 +118,6 @@ UI consumers: add repo-root `DESIGN.md` ([Google Labs format](https://github.com
 - [Consumer Integration](okf/guides/consumer-integration.md)
 - [Applying DESIGN.md](okf/guides/design-md-application.md)
 - [DESIGN.md Spec](https://github.com/google-labs-code/design.md)
+- [Harness Deployment](okf/reference/harness-deployment.md)
 - [OKF v0.2 Spec](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 - [Microsoft APM](https://microsoft.github.io/apm/)
-- [Harness Deployment](okf/reference/harness-deployment.md)

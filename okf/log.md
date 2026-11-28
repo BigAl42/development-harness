@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-11-28
+
+* **Release v0.7.0**: UI pattern rules (view navigation, CRUD, feedback, integration path, CLI). Guides: authoring-project-rules, living-project-summary, ship-user-visible-changes. Tier model; sharpened quality-gates, agent-principles, mobile-web-shell, domain-logic-first.
+
 ## 2026-08-16
 
 * **Update**: Floating git tag `latest` points at newest release; document pin vs latest

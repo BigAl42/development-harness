@@ -30,6 +30,12 @@ generated:
 | `guides/okf-v0.2-application.md` | `okf-v0.2-application.instructions.md` | `.cursor/rules/okf-v0.2-application.mdc` | … |
 | `guides/consumer-integration.md` | `consumer-integration.instructions.md` | `.cursor/rules/consumer-integration.mdc` | … |
 | `guides/design-md-application.md` | `design-md-application.instructions.md` | `.cursor/rules/design-md-application.mdc` | … |
+| `harness-rules/view-navigation-and-drilldowns.md` | `view-navigation-and-drilldowns.instructions.md` | `.cursor/rules/view-navigation-and-drilldowns.mdc` | … |
+| `harness-rules/interactive-crud-completeness.md` | `interactive-crud-completeness.instructions.md` | `.cursor/rules/interactive-crud-completeness.mdc` | … |
+| `harness-rules/user-action-feedback.md` | `user-action-feedback.instructions.md` | `.cursor/rules/user-action-feedback.mdc` | … |
+| `harness-rules/integration-path-verification.md` | `integration-path-verification.instructions.md` | `.cursor/rules/integration-path-verification.mdc` | … |
+| `harness-rules/cli-agent-friendly.md` | `cli-agent-friendly.instructions.md` | `.cursor/rules/cli-agent-friendly.mdc` | … |
+| `guides/authoring-project-rules.md` | `authoring-project-rules.instructions.md` | `.cursor/rules/authoring-project-rules.mdc` | … |
 
 ## `applyTo` scoping (Minimal Context)
 
@@ -44,6 +50,9 @@ APM loads instructions by glob. Prefer **narrow** globs for situational rules so
 | Push / PWA | `**/push*`, `**/service-worker*`, `**/notification*` | Web push privacy |
 | Mobile UI | `**/*.{tsx,jsx,css}`, `**/shell*`, `**/nav*` | Mobile web shell |
 | Visual identity | `DESIGN.md`, UI/CSS/theme globs | DESIGN.md rule + playbook |
+| UI navigation | `**/App.*`, `routes`, `views`, `pages` | View navigation and drilldowns |
+| CRUD / feedback | UI components, pages | CRUD completeness, user action feedback |
+| CLI | `cli/`, `bin/`, command modules | CLI agent friendly |
 
 Missing `applyTo` folds the instruction into compiled root context (`AGENTS.md`, …) instead of a path-scoped rule file. See [APM instructions docs](https://microsoft.github.io/apm/producer/author-primitives/instructions-and-agents/).
 
@@ -65,7 +74,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.6.0
+    - BigAl42/development-harness#v0.7.0
   mcp: []
 ```
 

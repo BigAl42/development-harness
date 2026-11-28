@@ -7,6 +7,10 @@ status: stable
 generated:
   by: agent/cursor-cloud
   at: 2026-08-11T08:09:00Z
+sources:
+  - id: musicmaker-agent-workflow
+    resource: /musicmaker/.cursor/rules/agent-workflow.mdc
+    title: verification loop (partial)
 ---
 
 # Agent Principles
@@ -18,6 +22,10 @@ Use shell access and network. Run commands yourself. Diagnose and retry after fa
 ## Autonomy
 
 Derive intent from the full conversation. Keep scope minimal. Read project conventions before writing code.
+
+## Verify before done
+
+State what “done” means (behavior, tests, manual checks). Run or describe verification that proves it. If verification fails, fix and re-check or report a concrete blocker — do not assume success.
 
 ## Related rules
 
