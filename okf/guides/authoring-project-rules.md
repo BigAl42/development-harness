@@ -40,6 +40,10 @@ Do **not** hand-maintain copies of harness always-on principles.
 4. Link harness principle in one line (`See harness rule … — this file adds commands only`)
 5. Remove local rules that repeat harness text without adding concrete detail
 
+## Project skills
+
+Author consumer skills under **`.agents/skills/<name>/SKILL.md`** so Cursor, Devin (`windsurf`), and Codex can discover them. Use `.cursor/skills/` only when the skill is Cursor-specific and must not ship to other harnesses.
+
 ## Dedupe signals
 
 Remove or trim local rules when they only repeat:

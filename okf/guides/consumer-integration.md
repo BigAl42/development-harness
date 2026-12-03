@@ -28,13 +28,15 @@ curl -sSL https://aka.ms/apm-unix | sh   # if APM CLI missing
 Pin a released tag (prefer SemVer for reproducibility; `latest` tracks the tip):
 
 ```text
-BigAl42/development-harness#v0.7.1
+BigAl42/development-harness#v0.7.2
 # or: BigAl42/development-harness#latest
 ```
 
-## Minimal `apm.yml` (Cursor-only)
+## Minimal `apm.yml` templates
 
-Start with Cursor only; add other targets later if needed.
+Start with Cursor only; add **`windsurf`** when using **Devin Desktop** (APM name for Devin; skills deploy to `.agents/skills/`).
+
+### Cursor only
 
 ```yaml
 name: <repo-name>
@@ -43,9 +45,25 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.1
+    - BigAl42/development-harness#v0.7.2
   mcp: []
 ```
+
+### Cursor + Devin Desktop
+
+```yaml
+name: <repo-name>
+version: 0.0.0
+targets:
+  - cursor
+  - windsurf
+dependencies:
+  apm:
+    - BigAl42/development-harness#v0.7.2
+  mcp: []
+```
+
+After install, run `apm compile` so root **`AGENTS.md`** is available to Devin, Codex, OpenCode, and other AGENTS readers. See [Consumer Harness Policy](/guides/consumer-harness-policy.md).
 
 ## Install and validate
 
@@ -115,7 +133,8 @@ After install, compare local `.cursor/rules/` and `AGENTS.md` to harness rules.
 - Feature branch + PR: harness dep added, local rules deduped, what stayed project-local  
 - Do not invent product features as part of integration  
 - New harness-facing docs and commits in **English**
-- Choose deploy **Strategy A or B** — [Consumer Cursor Policy](/guides/consumer-cursor-policy.md)
+- Choose deploy **Strategy A or B** — [Consumer Harness Policy](/guides/consumer-harness-policy.md)
+- Project skills: **`.agents/skills/`** (not `.cursor/skills/` unless Cursor-only legacy)
 - After a **large** agent-config or harness upgrade PR: optional skill `harness2-improvement-proposal` → `docs/harness-proposals/`
 
 ## Related
@@ -123,6 +142,6 @@ After install, compare local `.cursor/rules/` and `AGENTS.md` to harness rules.
 - Skill: `integrating-development-harness` (agent workflow)  
 - Skill: `authoring-design-md` (visual identity file)  
 - Skill: `harness2-improvement-proposal` (package feedback loop)  
-- [Consumer Cursor Policy](/guides/consumer-cursor-policy.md)  
+- [Consumer Harness Policy](/guides/consumer-harness-policy.md)  
 - [Harness Deployment](/reference/harness-deployment.md)  
 - [Harness Rules — Model](/concepts/harness-rules-model.md)

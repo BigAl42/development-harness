@@ -32,7 +32,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.7.1)
+## Harness rules (v0.7.2)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -62,7 +62,8 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Artifact | Path |
 |----------|------|
 | Consumer Integration | `okf/guides/consumer-integration.md` |
-| Consumer Cursor Policy | `okf/guides/consumer-cursor-policy.md` |
+| Consumer Harness Policy | `okf/guides/consumer-harness-policy.md` |
+| Harness targets / `.agents` | `okf/concepts/agents-directory-layout.md` |
 | Applying DESIGN.md | `okf/guides/design-md-application.md` |
 | Authoring Project Rules | `okf/guides/authoring-project-rules.md` |
 | Living Project Summary | `okf/guides/living-project-summary.md` |
@@ -83,7 +84,7 @@ apm install
 apm compile --validate   # frontmatter + structure; no writes with --validate
 ```
 
-Pinned harnesses for this package (see `targets:` in `apm.yml`): Cursor, Claude, Copilot, Codex, Gemini, OpenCode, Windsurf.
+Pinned harnesses for this package (see `targets:` in `apm.yml`): Cursor, Claude, Copilot, Codex, Gemini, OpenCode, Windsurf (Devin Desktop).
 
 ## Consumer project
 
@@ -94,7 +95,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.1   # preferred: pin a release
+    - BigAl42/development-harness#v0.7.2   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```

@@ -1,65 +1,23 @@
 ---
 type: Playbook
 title: Consumer Cursor Policy
-description: Deploy strategy A vs B — commit harness targets or install-on-clone
-tags: [playbook, consumer, cursor, apm, policy]
-status: stable
+description: Deprecated pointer — use Consumer Harness Policy (Devin, .agents, deploy A/B)
+tags: [playbook, consumer, cursor, apm, policy, deprecated]
+status: deprecated
 generated:
   by: agent/cursor
-  at: 2026-11-28T22:30:00Z
+  at: 2026-12-03T10:30:00Z
 ---
 
 # Consumer Cursor Policy
 
-Pick **one** strategy per repo and document it in the README (one sentence).
+**Superseded by [Consumer Harness Policy](/guides/consumer-harness-policy.md).**
 
-## Strategy A — Deploy in repo
+That guide covers:
 
-**Commit:** `apm.yml`, `apm.lock.yaml`, harness `.cursor/rules/*.mdc`, harness `.agents/skills/*`, plus **your** project rules.
+- Deploy strategies A and B (unchanged intent)
+- **`.agents/skills/`** for harness and project skills (not `.cursor/skills/`)
+- **Devin Desktop** via APM target `windsurf`
+- **`AGENTS.md`** limits and `apm compile`
 
-**`.gitignore`:** only `apm_modules/` (do not ignore harness deploy paths).
-
-**After clone:** open in Cursor — no install required.
-
-**Use when:** small team, reproducibility without APM CLI, most tracker/PWA repos.
-
-## Strategy B — Lock only, install on clone
-
-**Commit:** `apm.yml`, `apm.lock.yaml`, **whitelisted** project `.mdc` only (if any).
-
-**`.gitignore`:** harness deploy under `.cursor/rules/` and `.agents/skills/` (except explicit un-ignore for project rules).
-
-**After clone:**
-
-```bash
-apm install
-apm compile --validate   # optional
-```
-
-**Use when:** many local rules already under `.cursor/rules/` with a whitelist (e.g. trading-engine), or minimal git noise.
-
-## Shared rules (both strategies)
-
-| Topic | Rule |
-|-------|------|
-| Pin | `BigAl42/development-harness#vX.Y.Z` + committed `apm.lock.yaml` |
-| Edit harness deploy | never hand-edit — `apm install` after pin bump |
-| Harness rules | `.cursor/rules/*.mdc` from package |
-| Harness skills | `.agents/skills/<name>/` from package |
-| Project skills | **`.cursor/skills/`** (project convention; not APM-deployed) |
-| Pairing | harness principle + `quality-gates-<project>.mdc` with commands |
-
-## Harness2 (after large tasks)
-
-After a substantial PR that touched agent config or repeated new guidance:
-
-1. Run skill `harness2-improvement-proposal`
-2. Save output under `docs/harness-proposals/` if useful
-3. Open harness PR only when a pattern is stack-neutral and repeats
-
-Playbook: [Harness2 Improvement Proposal](/guides/harness2-improvement-proposal.md)
-
-## Related
-
-- [Consumer Integration](/guides/consumer-integration.md)
-- Skill `integrating-development-harness`
+Do not add new content here — edit `consumer-harness-policy.md` instead.

@@ -44,6 +44,13 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 |-------|------|
 | Living Project Summary | `okf/guides/living-project-summary.md` |
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
+| Consumer Harness Policy | `okf/guides/consumer-harness-policy.md` |
+
+### Concepts (reference)
+
+| Concept | Path |
+|---------|------|
+| Harness targets and `.agents` layout | `okf/concepts/agents-directory-layout.md` |
 
 ### Skills
 

@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-03
+
+* **Release v0.7.2**: Devin Desktop via APM `windsurf`; [Consumer Harness Policy](/guides/consumer-harness-policy.md); reference [Harness targets and .agents layout](/concepts/agents-directory-layout.md); `.agents/skills` for project skills; integrating skill + consumer integration templates updated
+
 ## 2026-11-28
 
 * **Release v0.7.1**: Harness2 loop — concept, playbook, skill `harness2-improvement-proposal`; guide `consumer-cursor-policy` (deploy strategies A/B)

@@ -9,6 +9,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 # Concepts
 
 * [Harness Rules — Model](concepts/harness-rules-model.md) - Harness rules vs. project rules vs. deploy targets
+* [Harness targets and .agents layout](concepts/agents-directory-layout.md) - AGENTS.md, `.agents/skills`, Devin (`windsurf`)
 * [Harness2 — Improvement Loop](concepts/harness2-improvement-loop.md) - Feedback from consumer work into the package
 
 # Harness Rules
@@ -36,7 +37,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 
 * [Applying OKF v0.2](guides/okf-v0.2-application.md) - OKF spec + harness rules workflow
 * [Consumer Integration](guides/consumer-integration.md) - Add this package to a consumer repo via APM
-* [Consumer Cursor Policy](guides/consumer-cursor-policy.md) - Strategy A vs B (commit deploy vs install-on-clone)
+* [Consumer Harness Policy](guides/consumer-harness-policy.md) - Deploy A/B, Devin, `.agents/skills`
 * [Applying DESIGN.md](guides/design-md-application.md) - Create/maintain consumer DESIGN.md
 * [Authoring Project Rules](guides/authoring-project-rules.md) - Local rules without harness dupes
 * [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
