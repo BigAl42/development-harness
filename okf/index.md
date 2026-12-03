@@ -44,6 +44,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
 * [OKF Bundle Operations](guides/okf-bundle-operations.md) - Baseline, update, and validate skills
 * [Form Overlays on Lists](guides/form-overlays-on-lists.md) - Sheets and modals for catalog create/edit
+* [Agent Engineering Skills](guides/agent-engineering-skills.md) - Debug, test, review, and ship skills
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 * [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
 

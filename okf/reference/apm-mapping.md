@@ -69,3 +69,4 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `validating-okf-bundle` | `.apm/skills/validating-okf-bundle/` | Run project OKF validator |
 | `maintaining-living-project-summary` | `.apm/skills/maintaining-living-project-summary/` | Root architecture overview |
 | `building-skills-from-patterns` | `.apm/skills/building-skills-from-patterns/` | Encode repeated workflows |
+| Agent engineering bundle | `.apm/skills/*` (see guide) | Debug, test, review, ship — [Agent Engineering Skills](/guides/agent-engineering-skills.md) |

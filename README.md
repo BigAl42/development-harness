@@ -32,7 +32,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.8.1)
+## Harness rules (v0.9.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -69,6 +69,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Authoring Project Rules | `okf/guides/authoring-project-rules.md` |
 | Living Project Summary | `okf/guides/living-project-summary.md` |
 | OKF Bundle Operations | `okf/guides/okf-bundle-operations.md` |
+| Agent Engineering Skills | `okf/guides/agent-engineering-skills.md` |
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
 | Skill: integrate consumer | `.apm/skills/integrating-development-harness/` |
 | Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
@@ -102,7 +103,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.8.1   # preferred: pin a release
+    - BigAl42/development-harness#v0.9.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
