@@ -25,7 +25,7 @@ generated:
 |------|----------------|
 | Consumer agent | Runs skill `harness2-improvement-proposal` after substantial tasks |
 | Human / harness maintainer | Accepts or rejects proposal; implements in `okf/harness-rules/` |
-| APM release | New tag (e.g. v0.7.1) after mirror + validate |
+| APM release | Bump `apm.yml` version + mirror + validate; **push annotated Git tag `vX.Y.Z`** on merge commit (required for `#vX.Y.Z` pins) |
 
 ## Evidence sources (consumer repo)
 

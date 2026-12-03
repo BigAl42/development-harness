@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+* **Release v0.7.3**: Document mandatory Git tag `vX.Y.Z` on producer release (README, harness-deployment, OKF playbook, harness-rules skill, Harness2)
 * **Release v0.7.2**: Devin Desktop via APM `windsurf`; [Consumer Harness Policy](/guides/consumer-harness-policy.md); reference [Harness targets and .agents layout](/concepts/agents-directory-layout.md); `.agents/skills` for project skills; integrating skill + consumer integration templates updated
 
 ## 2026-11-28
