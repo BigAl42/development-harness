@@ -28,6 +28,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Mobile Web Shell](harness-rules/mobile-web-shell.md) - Portals, safe areas, touch/input defaults
 * [DESIGN.md Visual Identity](harness-rules/design-md.md) - Google Labs DESIGN.md for UI work
 * [View Navigation and Drilldowns](harness-rules/view-navigation-and-drilldowns.md) - Read-only views, drilldown UX
+* [List and Catalog UX](harness-rules/list-catalog-ux.md) - Search, filters, modal-first forms on lists
 * [Interactive CRUD Completeness](harness-rules/interactive-crud-completeness.md) - Create implies edit and delete
 * [User Action Feedback](harness-rules/user-action-feedback.md) - No silent UI actions
 * [Integration Path Verification](harness-rules/integration-path-verification.md) - E2E product path before ship
@@ -42,6 +43,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Authoring Project Rules](guides/authoring-project-rules.md) - Local rules without harness dupes
 * [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
 * [OKF Bundle Operations](guides/okf-bundle-operations.md) - Baseline, update, and validate skills
+* [Form Overlays on Lists](guides/form-overlays-on-lists.md) - Sheets and modals for catalog create/edit
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 * [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
 

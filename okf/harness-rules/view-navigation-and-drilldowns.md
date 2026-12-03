@@ -41,6 +41,15 @@ When adding or renaming views, ensure routing/navigation includes imports, route
 
 Every drilldown offers a visible back control that returns to the prior **business** context, not always the app home, when that context exists.
 
+## Operations and settings IA
+
+For operator-facing areas (queues, workers, health, config that changes while watching live state):
+
+- Give a **first-class navigation destination** when users check status repeatedly, tune settings while viewing that state, and burying the flow under unrelated config forces excessive scrolling.
+- **Overview-first layout:** summary counts or status strip first, inline controls on the same scroll surface, detail lists below — not manual-style walls of text.
+- Do **not** use page-covering dialogs for routine tuning (pool size, filters); use inline editors on the overview tab.
+- Focused create/edit may still use overlays (see `list-catalog-ux` and form overlay guides); destructive actions use explicit confirm patterns (`interactive-crud-completeness`).
+
 ## Boundary
 
 View-state variable names, framework routers, currency formatting, and role names (e.g. master/slave) belong in project rules.

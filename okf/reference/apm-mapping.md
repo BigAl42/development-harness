@@ -28,6 +28,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/mobile-web-shell.md` | `mobile-web-shell.instructions.md` | mobile-web-shell | tsx/jsx/css / shell / nav |
 | `harness-rules/design-md.md` | `design-md.instructions.md` | design-md | DESIGN.md + UI/CSS |
 | `harness-rules/view-navigation-and-drilldowns.md` | `view-navigation-and-drilldowns.instructions.md` | view-navigation-and-drilldowns | UI routes/views |
+| `harness-rules/list-catalog-ux.md` | `list-catalog-ux.instructions.md` | list-catalog-ux | list/catalog pages |
 | `harness-rules/interactive-crud-completeness.md` | `interactive-crud-completeness.instructions.md` | interactive-crud-completeness | UI components |
 | `harness-rules/user-action-feedback.md` | `user-action-feedback.instructions.md` | user-action-feedback | UI components |
 | `harness-rules/integration-path-verification.md` | `integration-path-verification.instructions.md` | integration-path-verification | `**` |
@@ -43,6 +44,8 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | Guide | Path |
 |-------|------|
 | Living Project Summary | `okf/guides/living-project-summary.md` |
+| Form Overlays on Lists | `okf/guides/form-overlays-on-lists.md` |
+| OKF Bundle Operations | `okf/guides/okf-bundle-operations.md` |
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
 | Consumer Harness Policy | `okf/guides/consumer-harness-policy.md` |
 
@@ -61,3 +64,8 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `authoring-design-md` | `.apm/skills/authoring-design-md/` | Create/update consumer root DESIGN.md |
 | `authoring-project-rules` | `.apm/skills/authoring-project-rules/` | Consumer `.mdc` without harness dupes |
 | `harness2-improvement-proposal` | `.apm/skills/harness2-improvement-proposal/` | Draft harness package improvements after tasks |
+| `capturing-okf-baseline` | `.apm/skills/capturing-okf-baseline/` | OKF full resync |
+| `updating-okf-knowledge` | `.apm/skills/updating-okf-knowledge/` | OKF incremental update |
+| `validating-okf-bundle` | `.apm/skills/validating-okf-bundle/` | Run project OKF validator |
+| `maintaining-living-project-summary` | `.apm/skills/maintaining-living-project-summary/` | Root architecture overview |
+| `building-skills-from-patterns` | `.apm/skills/building-skills-from-patterns/` | Encode repeated workflows |

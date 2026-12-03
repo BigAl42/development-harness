@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-03 (v0.8.1)
+
+* **Release v0.8.1**: Harness rule [List and Catalog UX](/harness-rules/list-catalog-ux.md); guide [Form Overlays on Lists](/guides/form-overlays-on-lists.md); skill `building-skills-from-patterns`; sharpen [View Navigation and Drilldowns](/harness-rules/view-navigation-and-drilldowns.md) (ops IA)
+
 ## 2026-12-03 (v0.8.0)
 
 * **Release v0.8.0**: OKF operational skills — `capturing-okf-baseline`, `updating-okf-knowledge`, `validating-okf-bundle`, `maintaining-living-project-summary`; guide [OKF Bundle Operations](/guides/okf-bundle-operations.md); sharpen [OKF Knowledge Workflow](/harness-rules/okf-knowledge-workflow.md) with skill index

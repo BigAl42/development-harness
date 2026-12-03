@@ -32,7 +32,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.8.0)
+## Harness rules (v0.8.1)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -50,6 +50,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Mobile Web Shell | `okf/harness-rules/mobile-web-shell.md` | tsx/jsx/css / shell / nav |
 | DESIGN.md Visual Identity | `okf/harness-rules/design-md.md` | DESIGN.md + UI/CSS |
 | View Navigation and Drilldowns | `okf/harness-rules/view-navigation-and-drilldowns.md` | routes / views |
+| List and Catalog UX | `okf/harness-rules/list-catalog-ux.md` | list/catalog pages |
 | Interactive CRUD Completeness | `okf/harness-rules/interactive-crud-completeness.md` | UI components |
 | User Action Feedback | `okf/harness-rules/user-action-feedback.md` | UI components |
 | Integration Path Verification | `okf/harness-rules/integration-path-verification.md` | `**` |
@@ -76,6 +77,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Skill: OKF update | `.apm/skills/updating-okf-knowledge/` |
 | Skill: OKF validate | `.apm/skills/validating-okf-bundle/` |
 | Skill: living summary | `.apm/skills/maintaining-living-project-summary/` |
+| Skill: build skills from patterns | `.apm/skills/building-skills-from-patterns/` |
 | Skill: maintain package | `.apm/skills/harness-rules/` |
 | Skill: Harness2 proposal | `.apm/skills/harness2-improvement-proposal/` |
 
@@ -100,7 +102,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.8.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.8.1   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
