@@ -62,6 +62,26 @@ Missing `applyTo` folds the instruction into compiled root context (`AGENTS.md`,
 - **Do not commit:** `.cursor/rules/`, `.agents/skills/`, generated `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see `.gitignore`)
 - **`targets:`** in `apm.yml` pins compile/install harnesses (avoid machine-dependent auto-detect)
 
+### Producer release (SemVer tag)
+
+Consumers pin this package with a **Git ref**, e.g. `BigAl42/development-harness#v0.7.2`. APM resolves that as `git clone --branch=v0.7.2` (tag or branch with that name).
+
+**Rule:** whenever you bump `version:` in root `apm.yml` and document `#vX.Y.Z` for consumers, you **must** create and push an annotated tag **`vX.Y.Z`** on the **merge commit** on `main` **after** merge. Bumping only `apm.yml` / README without pushing the tag breaks remote `apm install`.
+
+```bash
+# After merge of the release PR (replace commit and message)
+git fetch origin main
+git tag -a v0.7.2 origin/main -m "v0.7.2: short release note"
+git push origin v0.7.2
+git ls-remote --tags origin refs/tags/v0.7.2
+```
+
+Optional: update floating tag `latest` to the same commit for consumers who pin `#latest`.
+
+**Failure symptom:** `fatal: Remote branch vX.Y.Z not found in upstream origin` (sometimes wrapped in a generic HTTPS/network message).
+
+Agents: completing a version-bump PR is **not** done until the maintainer confirms the tag exists on GitHub (or creates it in the same release step if explicitly asked).
+
 ## Devin Desktop (`windsurf` target)
 
 APM target **`windsurf`** (Devin Desktop / legacy Windsurf):
@@ -89,7 +109,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.2
+    - BigAl42/development-harness#v0.7.3
   mcp: []
 ```
 

@@ -32,7 +32,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.7.2)
+## Harness rules (v0.7.3)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -95,7 +95,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.2   # preferred: pin a release
+    - BigAl42/development-harness#v0.7.3   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
@@ -114,7 +114,10 @@ UI consumers: add repo-root `DESIGN.md` ([Google Labs format](https://github.com
 2. Mirror `.apm/instructions/` — set a **narrow `applyTo`** for situational rules; keep `**` only for always-on principles
 3. Run `apm compile --validate` (or `apm run validate`)
 4. Run `apm install` — targets are regenerated
-5. After merging a version bump: tag `vX.Y.Z`, then move floating `latest` to the same commit (`git tag -f -a latest <commit> -m "…" && git push -f origin latest`)
+5. **Release (required when `apm.yml` `version` / consumer pin changes):** merge first, then create and push an **annotated Git tag** `vX.Y.Z` on that merge commit. Consumers use `BigAl42/development-harness#vX.Y.Z`; APM clones with `--branch=vX.Y.Z`. A version bump in `apm.yml` **without** a matching tag on GitHub makes `apm install` fail (often reported as a vague network/HTTPS error). Verify: `git ls-remote --tags origin refs/tags/vX.Y.Z`.
+6. Optional: move floating `latest` to the same commit (`git tag -f -a latest <commit> -m "…" && git push -f origin latest`).
+
+Details: [Harness Deployment — producer release](/okf/reference/harness-deployment.md#producer-release-semver-tag)
 
 ## Links
 
