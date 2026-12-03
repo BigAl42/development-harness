@@ -42,6 +42,14 @@ Hard rules in `AGENTS.md` and project `.cursor/rules` **override** OKF. On confl
 
 Pure typos, copy tweaks, or UI-only cosmetics with no behavioral or schema impact.
 
+## Operational skills
+
+After `apm install`, use harness skills under `.agents/skills/` (see playbook [OKF Bundle Operations](/okf/guides/okf-bundle-operations.md)):
+
+- `capturing-okf-baseline` — bootstrap or full resync
+- `updating-okf-knowledge` — incremental updates in the same PR as structural work
+- `validating-okf-bundle` — run the project validator before merge
+
 ## Boundary
 
 Concrete domain indexes and validation scripts stay in the target repo. This rule defines the **consume/maintain** principle only.

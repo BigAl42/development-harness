@@ -32,6 +32,10 @@ Maintain one **short** root document (e.g. `APP_OVERVIEW.md`, `ARCHITECTURE.md`)
 - Target roughly **under 120 lines**; link out for depth
 - Mini checklist after edits: phase/status, core workflows, central paths still correct
 
+## Skill
+
+Deployed skill: `maintaining-living-project-summary` (after `apm install` → `.agents/skills/`).
+
 ## Boundary
 
 Filename, language (DE/EN), and handbook directory layout are project choices.

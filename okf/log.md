@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-03 (v0.8.0)
+
+* **Release v0.8.0**: OKF operational skills — `capturing-okf-baseline`, `updating-okf-knowledge`, `validating-okf-bundle`, `maintaining-living-project-summary`; guide [OKF Bundle Operations](/guides/okf-bundle-operations.md); sharpen [OKF Knowledge Workflow](/harness-rules/okf-knowledge-workflow.md) with skill index
+
 ## 2026-12-03
 
 * **Release v0.7.3**: Document mandatory Git tag `vX.Y.Z` on producer release (README, harness-deployment, OKF playbook, harness-rules skill, Harness2)

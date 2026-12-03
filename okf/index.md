@@ -41,6 +41,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Applying DESIGN.md](guides/design-md-application.md) - Create/maintain consumer DESIGN.md
 * [Authoring Project Rules](guides/authoring-project-rules.md) - Local rules without harness dupes
 * [Living Project Summary](guides/living-project-summary.md) - Short root architecture overview
+* [OKF Bundle Operations](guides/okf-bundle-operations.md) - Baseline, update, and validate skills
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 * [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
 
