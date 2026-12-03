@@ -27,9 +27,10 @@ generated:
                            │ apm install (per target)
 ┌──────────────────────────▼──────────────────────────────┐
 │  3. Harness targets (generated, not source of truth)     │
+│     Shared:  AGENTS.md (compile), .agents/skills/        │
 │     Cursor:  .cursor/rules/*.mdc                         │
+│     Devin:   .windsurf/rules/ (APM target: windsurf)    │
 │     Copilot: .github/instructions/                       │
-│     Agents:  .agents/skills/                             │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -90,4 +91,5 @@ See [Authoring Project Rules](/guides/authoring-project-rules.md).
 ## Related
 
 - [Harness Deployment](/reference/harness-deployment.md)
+- [Harness targets and .agents layout](/concepts/agents-directory-layout.md)
 - [Applying OKF v0.2](/guides/okf-v0.2-application.md)

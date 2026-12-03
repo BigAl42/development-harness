@@ -62,19 +62,34 @@ Missing `applyTo` folds the instruction into compiled root context (`AGENTS.md`,
 - **Do not commit:** `.cursor/rules/`, `.agents/skills/`, generated `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see `.gitignore`)
 - **`targets:`** in `apm.yml` pins compile/install harnesses (avoid machine-dependent auto-detect)
 
+## Devin Desktop (`windsurf` target)
+
+APM target **`windsurf`** (Devin Desktop / legacy Windsurf):
+
+| Output | Path |
+|--------|------|
+| Skills | `.agents/skills/<name>/SKILL.md` (shared with Cursor, Codex, …) |
+| Path-scoped rules | `.windsurf/rules/*.md` |
+| Always-on (compile) | Root `AGENTS.md` — Devin auto-injects ~16 KiB |
+
+Devin also imports `.cursor/rules/*.mdc` and prefers `.devin/rules/` for hand-authored native rules (not yet an APM deploy root). Details: [Harness targets and .agents layout](/concepts/agents-directory-layout.md).
+
+Consumer `targets` example: `[cursor, windsurf]`.
+
 ## Consumer project
 
-Prefer [Consumer Integration](/guides/consumer-integration.md) and skill `integrating-development-harness`.
+Prefer [Consumer Integration](/guides/consumer-integration.md) and skill `integrating-development-harness`. Deploy policy: [Consumer Harness Policy](/guides/consumer-harness-policy.md).
 
 ```yaml
-# apm.yml
+# apm.yml — Cursor + Devin Desktop
 name: my-app
 version: 0.0.0
 targets:
   - cursor
+  - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.7.1
+    - BigAl42/development-harness#v0.7.2
   mcp: []
 ```
 
