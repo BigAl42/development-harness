@@ -8,7 +8,7 @@
 | P1 `list-catalog-ux`, `building-skills-from-patterns` | **v0.8.1** |
 | P2 `form-overlays-on-lists`, view-navigation ops IA | **v0.8.1** |
 | P3 Agent engineering bundle | **v0.9.0** |
-| `mobile-web-shell` sharpen (tabs, decimals, dropdowns) | **v0.9.1** (in progress) |
+| `mobile-web-shell` sharpen (tabs, decimals, dropdowns) | **v0.9.1** |
 | `user-action-feedback` extra bullet | backlog — monitor TE |
 | Consumer dedupe OKF + kredit agent skills | done in consumers |
 
