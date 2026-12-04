@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-04 (v0.9.1)
+
+* **Release v0.9.1**: Sharpen [Mobile Web Shell](/harness-rules/mobile-web-shell.md) (forms, tabs, locale decimals); dedupe guidance in skills `authoring-project-rules`, `integrating-development-harness`
+
 ## 2026-12-03 (v0.9.0)
 
 * **Release v0.9.0**: Agent engineering skill bundle (13 skills + `suggesting-skills`); playbook [Agent Engineering Skills](/guides/agent-engineering-skills.md)

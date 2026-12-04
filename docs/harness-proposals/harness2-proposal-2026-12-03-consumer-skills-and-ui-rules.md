@@ -1,5 +1,19 @@
 # Harness2 proposal: OKF skills, list UX rules, agent-engineering bundle
 
+## Implementation status (2026-12-04)
+
+| Item | Shipped |
+|------|---------|
+| P0 OKF skills + `maintaining-living-project-summary` | **v0.8.0** |
+| P1 `list-catalog-ux`, `building-skills-from-patterns` | **v0.8.1** |
+| P2 `form-overlays-on-lists`, view-navigation ops IA | **v0.8.1** |
+| P3 Agent engineering bundle | **v0.9.0** |
+| `mobile-web-shell` sharpen (tabs, decimals, dropdowns) | **v0.9.1** (in progress) |
+| `user-action-feedback` extra bullet | backlog — monitor TE |
+| Consumer dedupe OKF + kredit agent skills | done in consumers |
+
+---
+
 - **Consumer repo:** cross-scan — energy-tracker, kredit-tracker, hetzner-cloud-agent-dev, kassensystem, project-tracker, trading-engine (+ 4 others with no promotion candidates)
 - **Task summary:** Audited all workspaces with `apm.yml` for local `.cursor/skills` and non-harness `.cursor/rules`; mapped overlaps, gaps, and promotion boundaries vs. `development-harness` v0.7.3.
 - **Evidence:** Local skills in kredit-tracker (18), project-tracker (8), trading-engine (7), OKF trio in 3 repos; rules `form-modal-pattern`, `list-page-ux`, `pwa-navigation-ia`, `pwa-mobile-forms`; playbook `living-project-summary` without APM skill; harness rules already cite kassensystem view-architektur and TE `pwa-user-feedback`.

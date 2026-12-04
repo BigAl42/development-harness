@@ -109,7 +109,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.9.0
+    - BigAl42/development-harness#v0.9.1
   mcp: []
 ```
 
