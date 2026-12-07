@@ -36,6 +36,7 @@ This playbook complements harness rule **`secrets-and-crypto-hygiene`**. It does
 3. **Hybrid edge TLS** — Terminator (Traefik/nginx) upgrades when Go/OpenSSL support is stable; pilot one hostname first.  
 4. **App signatures** — VAPID, custom PKI: rotate keys now; migrate algorithms when `web-push` / CA / OS support PQ.  
 5. **Vendor VPN** — Tailscale / WireGuard: follow vendor PQ roadmap; do not fork WireGuard.
+6. **SSH / deploy keys** — Classical Ed25519 today; inventory + rotation on infra OKF `ssh-and-deploy-keys` (consumer ops repos link there). PQ SSH when OpenSSH + all peers support negotiated PQ KEX.
 
 ## Symmetric and at-rest
 
