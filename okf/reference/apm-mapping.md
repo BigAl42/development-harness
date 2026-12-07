@@ -33,6 +33,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/user-action-feedback.md` | `user-action-feedback.instructions.md` | user-action-feedback | UI components |
 | `harness-rules/integration-path-verification.md` | `integration-path-verification.instructions.md` | integration-path-verification | `**` |
 | `harness-rules/cli-agent-friendly.md` | `cli-agent-friendly.instructions.md` | cli-agent-friendly | CLI paths |
+| `harness-rules/secrets-and-crypto-hygiene.md` | `secrets-and-crypto-hygiene.instructions.md` | secrets-and-crypto-hygiene | env, deploy, okf/security |
 | `harness-rules/agent-principles.md` | Skill `harness-rules` (reference) | agent-principles | — |
 | `guides/okf-v0.2-application.md` | `okf-v0.2-application.instructions.md` | okf-v0.2-application | `okf/**`, `.apm/**`, `apm.yml` |
 | `guides/consumer-integration.md` | `consumer-integration.instructions.md` | consumer-integration | `apm.yml`, lockfile, AGENTS, local rules |
@@ -70,3 +71,5 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `maintaining-living-project-summary` | `.apm/skills/maintaining-living-project-summary/` | Root architecture overview |
 | `building-skills-from-patterns` | `.apm/skills/building-skills-from-patterns/` | Encode repeated workflows |
 | Agent engineering bundle | `.apm/skills/*` (see guide) | Debug, test, review, ship — [Agent Engineering Skills](/guides/agent-engineering-skills.md) |
+| Post-quantum readiness | `okf/guides/post-quantum-readiness.md` | Threat model, hybrid TLS phases |
+| Crypto inventory | `okf/guides/crypto-inventory-template.md` | Consumer `okf/security/` |

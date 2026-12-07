@@ -33,6 +33,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [User Action Feedback](harness-rules/user-action-feedback.md) - No silent UI actions
 * [Integration Path Verification](harness-rules/integration-path-verification.md) - E2E product path before ship
 * [CLI Agent Friendly](harness-rules/cli-agent-friendly.md) - JSON, exit codes, idempotency
+* [Secrets and Crypto Hygiene](harness-rules/secrets-and-crypto-hygiene.md) - TLS, secrets, rotation, PQC agility
 
 # Guides
 
@@ -45,6 +46,8 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [OKF Bundle Operations](guides/okf-bundle-operations.md) - Baseline, update, and validate skills
 * [Form Overlays on Lists](guides/form-overlays-on-lists.md) - Sheets and modals for catalog create/edit
 * [Agent Engineering Skills](guides/agent-engineering-skills.md) - Debug, test, review, and ship skills
+* [Post-Quantum Readiness](guides/post-quantum-readiness.md) - Threat model and phased PQC migration
+* [Crypto Inventory Template](guides/crypto-inventory-template.md) - Per-repo security inventory
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 * [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
 

@@ -25,14 +25,14 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 | Tier | Examples |
 |------|----------|
 | 1 Agent meta | English, instruction following, communication, context, agent principles |
-| 2 Engineering | Coding principles, quality gates, domain logic first, integration path, CLI agent friendly |
+| 2 Engineering | Coding principles, quality gates, domain logic first, integration path, CLI agent friendly, secrets and crypto hygiene |
 | 3 Cross-product | Sharing/web push privacy, mobile web shell, DESIGN.md |
 | 4 UI patterns | View navigation/drilldowns, CRUD completeness, user action feedback |
 | 5 Process | Consumer integration, authoring project rules, OKF workflow, Harness2 proposals |
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.9.1)
+## Harness rules (v0.10.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -55,6 +55,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | User Action Feedback | `okf/harness-rules/user-action-feedback.md` | UI components |
 | Integration Path Verification | `okf/harness-rules/integration-path-verification.md` | `**` |
 | CLI Agent Friendly | `okf/harness-rules/cli-agent-friendly.md` | CLI paths |
+| Secrets and Crypto Hygiene | `okf/harness-rules/secrets-and-crypto-hygiene.md` | env, deploy, `okf/security` |
 
 **Project rules** (domain, stack, commands) stay in the consumer repo. Pair via [Authoring Project Rules](okf/guides/authoring-project-rules.md). Product visual tokens live in the consumer’s root **`DESIGN.md`**.
 
@@ -71,6 +72,8 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | OKF Bundle Operations | `okf/guides/okf-bundle-operations.md` |
 | Agent Engineering Skills | `okf/guides/agent-engineering-skills.md` |
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
+| Post-Quantum Readiness | `okf/guides/post-quantum-readiness.md` |
+| Crypto Inventory Template | `okf/guides/crypto-inventory-template.md` |
 | Skill: integrate consumer | `.apm/skills/integrating-development-harness/` |
 | Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
 | Skill: project rules | `.apm/skills/authoring-project-rules/` |
@@ -103,7 +106,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.9.1   # preferred: pin a release
+    - BigAl42/development-harness#v0.10.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```

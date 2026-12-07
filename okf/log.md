@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-07 (v0.10.0)
+
+* **Release v0.10.0**: [Secrets and Crypto Hygiene](/harness-rules/secrets-and-crypto-hygiene.md); guides [Post-Quantum Readiness](/guides/post-quantum-readiness.md), [Crypto Inventory Template](/guides/crypto-inventory-template.md); `auditing-security` PQC checklist; Harness2 track [post-quantum crypto roadmap](/docs/harness-proposals/harness2-proposal-post-quantum-crypto-roadmap.md).
+
 ## 2026-12-04 (v0.9.1)
 
 * **Release v0.9.1**: Sharpen [Mobile Web Shell](/harness-rules/mobile-web-shell.md) (forms, tabs, locale decimals); dedupe guidance in skills `authoring-project-rules`, `integrating-development-harness`
