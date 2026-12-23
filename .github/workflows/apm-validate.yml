@@ -17,18 +17,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install validator dependencies
-        run: python3 -m pip install --user -r requirements-dev.txt
+        run: |
+          python3 -m venv "$RUNNER_TEMP/okf-venv"
+          "$RUNNER_TEMP/okf-venv/bin/pip" install -r requirements-dev.txt
+          echo "$RUNNER_TEMP/okf-venv/bin" >> "$GITHUB_PATH"
 
       - name: Validate APM primitives and OKF bundle
         run: |
-          export PATH="/usr/local/bin:$PATH"
+          export PATH="$PATH:/usr/local/bin"
           apm --version
           apm compile --validate --local-only
           apm run validate
 
       - name: Install smoke (all declared targets)
         run: |
-          export PATH="/usr/local/bin:$PATH"
+          export PATH="$PATH:/usr/local/bin"
           apm install
           test -f .cursor/rules/mobile-web-shell.mdc
           test -f .windsurf/rules/mobile-web-shell.md
@@ -38,7 +41,7 @@ jobs:
 
       - name: Consumer reference smoke
         run: |
-          export PATH="/usr/local/bin:$PATH"
+          export PATH="$PATH:/usr/local/bin"
           smoke="$RUNNER_TEMP/harness-consumer-smoke"
           rm -rf "$smoke"
           mkdir -p "$smoke"
