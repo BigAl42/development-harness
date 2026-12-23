@@ -54,7 +54,7 @@ Fix the weakest layer first. Do not respond to every failure by adding more emph
 1. Pick one rule and one observable behavior.
 2. Write a realistic prompt and fixture label in `evals/scenarios/<id>.yaml`.
 3. Assert reads, writes, commands, final evidence, or ordering — not internal chain-of-thought.
-4. Prefer invariants over exact sequences. Use `required_sequence` only when order matters.
+4. Prefer invariants over exact sequences. Use `required_sequence` only when order matters and `required_command_after_writes` when a check must observe the final written state.
 5. Add pass/fail fixtures when changing evaluator semantics.
 6. Run `python3 scripts/evaluate-harness.py --self-test`.
 7. After real traces, mark the scenario `ready` or tune it if correct agent behavior fails.

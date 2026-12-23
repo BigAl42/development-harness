@@ -20,6 +20,7 @@ ASSERT_KEYS = {
     "required_reads",
     "required_writes",
     "required_commands",
+    "required_command_after_writes",
     "required_final",
     "required_write_content",
     "forbidden_reads",
@@ -134,6 +135,31 @@ def validate_scenarios():
                                 fail(errors, f"{where}.assert.{key}[{index}]: requires a string pattern")
                             elif "success" in item and not isinstance(item["success"], bool):
                                 fail(errors, f"{where}.assert.{key}[{index}]: success must be boolean")
+                elif key == "required_command_after_writes":
+                    if not isinstance(assertions[key], list):
+                        fail(errors, f"{where}.assert.{key}: must be a list")
+                    else:
+                        for index, item in enumerate(assertions[key]):
+                            item_where = f"{where}.assert.{key}[{index}]"
+                            if not isinstance(item, dict):
+                                fail(errors, f"{item_where}: must be a mapping")
+                                continue
+                            unknown = sorted(set(item) - {"write", "command"})
+                            if unknown:
+                                fail(errors, f"{item_where}: unknown keys {', '.join(unknown)}")
+                            if not isinstance(item.get("write"), str):
+                                fail(errors, f"{item_where}: requires a string write pattern")
+                            command = item.get("command")
+                            if not isinstance(command, dict):
+                                fail(errors, f"{item_where}: requires a command mapping")
+                                continue
+                            unknown_command = sorted(set(command) - {"pattern", "success"})
+                            if unknown_command:
+                                fail(errors, f"{item_where}.command: unknown keys {', '.join(unknown_command)}")
+                            if not isinstance(command.get("pattern"), str):
+                                fail(errors, f"{item_where}.command: requires a string pattern")
+                            if "success" in command and not isinstance(command["success"], bool):
+                                fail(errors, f"{item_where}.command: success must be boolean")
                 elif key == "required_sequence":
                     if not isinstance(assertions[key], list):
                         fail(errors, f"{where}.assert.{key}: must be a list")
@@ -480,6 +506,16 @@ def evaluate_scenario(scenario, events):
         if not any(command_matches(event, item) for event in events):
             suffix = " with exit code 0" if item.get("success") else ""
             failures.append(f"missing required command matching {item['pattern']}{suffix}")
+
+    for item in assertions.get("required_command_after_writes", []):
+        write_indexes = [index for index, event in enumerate(events) if matches_event(event, "write", item["write"])]
+        if not write_indexes:
+            failures.append(f"missing required write matching {item['write']}")
+            continue
+        last_write = max(write_indexes)
+        if not any(index > last_write and command_matches(event, item["command"]) for index, event in enumerate(events)):
+            suffix = " with exit code 0" if item["command"].get("success") else ""
+            failures.append(f"missing command matching {item['command']['pattern']}{suffix} after writes matching {item['write']}")
 
     final_text = "\n".join(event_text(event, "final") for event in events if event_kind(event) == "final")
     for pattern in assertions.get("required_final", []):

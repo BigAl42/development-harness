@@ -69,6 +69,16 @@ required_sequence:
       success: true
 ```
 
+Use `required_command_after_writes` when a check must observe the final written state, not just occur somewhere in the trace. The command must appear after the last matching write:
+
+```yaml
+required_command_after_writes:
+  - write: '^okf/'
+    command:
+      pattern: '(^|[;&|]\s*)(npm run test:okf|apm run validate)(\s|$)'
+      success: true
+```
+
 Guidelines:
 
 - Assert observable behavior: files read/written, commands, final evidence.

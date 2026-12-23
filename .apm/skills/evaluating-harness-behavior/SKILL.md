@@ -23,7 +23,7 @@ Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-beh
 1. Run `python3 scripts/evaluate-harness.py --self-test`.
 2. Keep always-on context small; check the printed byte budgets.
 3. Assert observable behavior in traces: reads, writes, commands, final evidence.
-4. Prefer outcome invariants over exact tool order; use `required_sequence` only when ordering is the rule.
+4. Prefer outcome invariants over exact tool order; use `required_sequence` only when ordering is the rule and `required_command_after_writes` when a check must observe final writes.
 5. Classify every harness rule in `evals/enforcement.yaml` when adding or removing rules.
 6. Treat one live-model failure as evidence to investigate, not as a stable regression signal.
 7. Feed recurring failures into skill `harness2-improvement-proposal`.
