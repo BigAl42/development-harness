@@ -84,7 +84,7 @@ Guidelines:
 - Assert observable behavior: files read/written, commands, final evidence.
 - Prefer outcomes and invariant violations over exact tool order.
 - Use `required_sequence` only when order is part of the rule, such as reading `DESIGN.md` before visual edits or passing quality gates before a commit.
-- Command sequence matches preserve textual order when several steps appear in one compound shell event. Because one shell event has only one exit code, adapters should emit separate command events when per-subcommand success matters.
+- Command sequence matches preserve textual order when several steps appear in one compound shell event. A compound shell event is success evidence only for simple chains whose control operators are `&&`; pipelines, background execution, `||`, semicolons, and multiline scripts make earlier command exits ambiguous. Emit separate command events when those forms are legitimate.
 - Treat `;`, `&`, and `|` as shell command boundaries even when they have no surrounding whitespace; use lookahead boundaries such as `(?=\s|$|[;&|])` instead of consuming the separator.
 - Keep prompts realistic and small enough to run repeatedly.
 - Mark uncertain scenarios `status: draft` until a few real traces calibrate them.

@@ -5,6 +5,7 @@ import argparse
 import json
 import math
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -426,8 +427,25 @@ def load_trace(path):
     return events, None
 
 
+AMBIGUOUS_SUCCESS_TOKENS = {";", "&", "|", "|&", "||"}
+
+
+def shell_success_is_unambiguous(command):
+    if "\n" in command or "\r" in command:
+        return False
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return False
+    return not any(token in AMBIGUOUS_SUCCESS_TOKENS for token in tokens)
+
+
 def command_success(event):
-    return str(event.get("exit_code", event.get("exitCode", ""))) == "0"
+    if str(event.get("exit_code", event.get("exitCode", ""))) != "0":
+        return False
+    return shell_success_is_unambiguous(event_text(event, "command"))
 
 
 def command_matches(event, item):
