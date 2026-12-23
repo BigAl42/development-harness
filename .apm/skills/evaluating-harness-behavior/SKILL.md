@@ -9,7 +9,7 @@ user-invocable: true
 
 # Evaluating Harness Behavior
 
-Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-behavior.md) and concept [Harness Evaluation](references/harness-evaluation.md). The repo-root `evals/README.md` contains the scenario and trace schema.
+Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-behavior.md), concept [Harness Evaluation](references/harness-evaluation.md), and the [trace schema](references/evals-readme.md).
 
 ## When
 
@@ -20,7 +20,7 @@ Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-beh
 
 ## Do
 
-1. Run `python3 scripts/evaluate-harness.py --self-test`.
+1. Run the artifact self-test. In the producer repo: `python3 scripts/evaluate-harness.py --self-test`. In a consumer after `apm install`: `python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test`.
 2. Keep always-on context small; check the printed byte budgets.
 3. Assert observable behavior in traces: reads, writes, commands, final evidence.
 4. Prefer outcome invariants over exact tool order; use `required_sequence` only when ordering is the rule and `required_command_after_writes` when a check must observe final writes.
@@ -37,4 +37,4 @@ Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-beh
 
 ## Boundary
 
-The evaluator in this package validates scenario structure, context budgets, enforcement coverage, and normalized traces. Product-specific live-agent runners belong in consumers or a separate automation layer until the trace contract has been calibrated.
+The evaluator validates scenario structure, context budgets, enforcement coverage, and normalized traces. Scenario authoring happens in the producer repo; consumers can replay traces through the materialized package under `apm_modules/BigAl42/development-harness` without copying the evaluator into product scripts. Product-specific live-agent runners belong in consumers or a separate automation layer until the trace contract has been calibrated.

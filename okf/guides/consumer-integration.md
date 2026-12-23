@@ -6,7 +6,7 @@ tags: [apm, consumer, integration, playbook, harness-rules]
 status: stable
 generated:
   by: agent/cursor
-  at: 2026-08-16T06:20:00Z
+  at: 2026-12-23T16:23:49Z
 ---
 
 # Consumer Integration
@@ -28,7 +28,7 @@ curl -sSL https://aka.ms/apm-unix | sh   # if APM CLI missing
 Pin a **released** Git tag (prefer SemVer). The tag must exist on GitHub (`refs/tags/vX.Y.Z`); `apm install` clones with `--branch=vX.Y.Z`. A maintainer version bump without pushing the tag causes install failure.
 
 ```text
-BigAl42/development-harness#v0.12.0
+BigAl42/development-harness#v0.12.1
 # or: BigAl42/development-harness#latest
 ```
 
@@ -45,7 +45,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.12.0
+    - BigAl42/development-harness#v0.12.1
   mcp: []
 ```
 
@@ -59,7 +59,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.12.0
+    - BigAl42/development-harness#v0.12.1
   mcp: []
 ```
 

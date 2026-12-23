@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-23 (v0.12.1)
+
+* **Release v0.12.1**: make `evaluating-harness-behavior` consumer-aware by documenting the materialized `apm_modules` evaluator path, separating producer scenario authoring from consumer trace replay, and shipping the eval trace schema as a portable skill reference.
+
 ## 2026-12-23 (v0.12.0)
 
 * **Release v0.12.0**: add [Harness Evaluation](/concepts/harness-evaluation.md), playbook [Evaluating Harness Behavior](/guides/evaluating-harness-behavior.md), skill `evaluating-harness-behavior`, context budgets, seven live-agent scenario definitions, enforcement classification, and normalized trace evaluation.

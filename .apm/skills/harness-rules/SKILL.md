@@ -58,6 +58,8 @@ v0.11.0 adds: deployed `agent-principles`, portable skill references, producer O
 
 v0.12.0 adds: behavioral eval scenarios, context budgets, enforcement classification, normalized trace evaluation, and skill `evaluating-harness-behavior`.
 
+v0.12.1 makes `evaluating-harness-behavior` consumer-aware: trace replay uses the materialized `apm_modules` evaluator path, while scenario authoring stays in the producer checkout.
+
 After substantial work in a **consumer** repo, use skill `harness2-improvement-proposal` to draft package improvements (Harness2 loop).
 
 All bundle text is English — see [English Language](references/english-language.md).
