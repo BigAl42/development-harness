@@ -44,7 +44,7 @@ Pure typos, copy tweaks, or UI-only cosmetics with no behavioral or schema impac
 
 ## Operational skills
 
-After `apm install`, use harness skills under `.agents/skills/` (see playbook [OKF Bundle Operations](/okf/guides/okf-bundle-operations.md)):
+After `apm install`, use harness skills under `.agents/skills/` (see playbook [OKF Bundle Operations](/guides/okf-bundle-operations.md)):
 
 - `capturing-okf-baseline` — bootstrap or full resync
 - `updating-okf-knowledge` — incremental updates in the same PR as structural work

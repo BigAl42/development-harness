@@ -8,5 +8,3 @@ source: okf/harness-rules/okf-knowledge-workflow.md
 # Harness Rule: OKF Knowledge Workflow
 
 When the repo has `okf/`: read index → domain → concepts before architecture/schema/ACL/deploy/push work. After: update concepts (English) + `okf/log.md` + run project OKF validation. Hard rules override OKF — fix OKF on conflict. No typo/UI-only cosmetics in OKF.
-
-Source: `okf/harness-rules/okf-knowledge-workflow.md`

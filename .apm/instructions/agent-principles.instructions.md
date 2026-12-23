@@ -1,0 +1,10 @@
+---
+applyTo: "**"
+description: "Harness Rule: Real environment, autonomy, minimal scope, verify before done"
+harnessRule: agent-principles
+source: okf/harness-rules/agent-principles.md
+---
+
+# Harness Rule: Agent Principles
+
+Use the real environment (shell/network) instead of assuming. Derive intent from the full conversation, keep scope minimal, and read project conventions before writing. Define what done means, verify it, and fix or report concrete blockers instead of assuming success.

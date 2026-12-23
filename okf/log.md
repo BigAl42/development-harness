@@ -1,8 +1,12 @@
 # Directory Update Log
 
+## 2026-12-23 (v0.11.0)
+
+* **Release v0.11.0**: deploy [Agent Principles](/harness-rules/agent-principles.md) as an always-on APM instruction; portable skill `references/` deployment; non-portable source links removed from instruction bodies; producer OKF/APM validator; automated floating `latest` tag; cleaner producer lockfile policy.
+
 ## 2026-12-07 (v0.10.0)
 
-* **Release v0.10.0**: [Secrets and Crypto Hygiene](/harness-rules/secrets-and-crypto-hygiene.md); guides [Post-Quantum Readiness](/guides/post-quantum-readiness.md), [Crypto Inventory Template](/guides/crypto-inventory-template.md); `auditing-security` PQC checklist; Harness2 track [post-quantum crypto roadmap](/docs/harness-proposals/harness2-proposal-post-quantum-crypto-roadmap.md).
+* **Release v0.10.0**: [Secrets and Crypto Hygiene](/harness-rules/secrets-and-crypto-hygiene.md); guides [Post-Quantum Readiness](/guides/post-quantum-readiness.md), [Crypto Inventory Template](/guides/crypto-inventory-template.md); `auditing-security` PQC checklist; Harness2 track [post-quantum crypto roadmap](../docs/harness-proposals/harness2-proposal-post-quantum-crypto-roadmap.md).
 
 ## 2026-12-04 (v0.9.1)
 

@@ -8,5 +8,3 @@ source: okf/harness-rules/integration-path-verification.md
 # Harness Rule: Integration Path Verification
 
 Done means the user sees the outcome after realistic UI → persistence → sync/job → UI reload path. Verify refresh, filters, required fields, and queue UX. Unit tests alone are insufficient for user-facing features.
-
-Source: `okf/harness-rules/integration-path-verification.md`

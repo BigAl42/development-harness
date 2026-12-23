@@ -58,8 +58,9 @@ Missing `applyTo` folds the instruction into compiled root context (`AGENTS.md`,
 
 ## Producer repo (development-harness)
 
-- **Commit:** `okf/harness-rules/`, `okf/guides/`, `.apm/instructions/`, `.apm/skills/`, `apm.yml`, `apm.lock.yaml`
-- **Do not commit:** `.cursor/rules/`, `.agents/skills/`, generated `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see `.gitignore`)
+- **Commit:** `okf/harness-rules/`, `okf/guides/`, `.apm/instructions/`, `.apm/skills/`, `apm.yml`, validation scripts, `.gitattributes` with `# apm: generated-marking off`
+- **Do not commit:** producer `apm.lock.yaml` (no external APM dependencies; it only records ephemeral local deployments), `.cursor/rules/`, `.agents/skills/`, generated `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see `.gitignore`)
+- **Consumers still commit** their own `apm.lock.yaml` to lock the harness Git ref and deployment hashes
 - **`targets:`** in `apm.yml` pins compile/install harnesses (avoid machine-dependent auto-detect)
 
 ### Producer release (SemVer tag)
@@ -76,7 +77,7 @@ git push origin v0.7.2
 git ls-remote --tags origin refs/tags/v0.7.2
 ```
 
-Optional: update floating tag `latest` to the same commit for consumers who pin `#latest`.
+The `update-latest` workflow moves floating tag `latest` automatically when the pushed `vX.Y.Z` tag is the highest SemVer tag; consumers who pin `#latest` receive the newest release tag target.
 
 **Failure symptom:** `fatal: Remote branch vX.Y.Z not found in upstream origin` (sometimes wrapped in a generic HTTPS/network message).
 
@@ -109,7 +110,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.10.0
+    - BigAl42/development-harness#v0.11.0
   mcp: []
 ```
 
@@ -127,6 +128,6 @@ Project-specific rules stay in the consumer repo and **complement** — not repl
 
 1. Edit harness rule in `okf/harness-rules/`
 2. Mirror `.apm/instructions/` (keep `harnessRule` + `source`; set `applyTo`)
-3. Run `apm compile --validate` (or `apm run validate`)
+3. Run `apm run validate`
 4. Run `apm install` in producer or consumer
 5. Generated targets are recreated — do not edit manually

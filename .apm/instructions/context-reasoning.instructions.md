@@ -8,5 +8,3 @@ source: okf/harness-rules/context-reasoning.md
 # Harness Rule: Context Reasoning
 
 Consider the **full** conversation. Mid-task messages are usually steering. Derive success criteria from the thread, not only the last line.
-
-Source: `okf/harness-rules/context-reasoning.md`

@@ -67,7 +67,7 @@ Save as `harness2-proposal-YYYY-MM-DD-<slug>.md`:
 
 1. Edit `development-harness/okf/harness-rules/` with `type: Harness Rule` + `sources:`
 2. Mirror `.apm/instructions/`
-3. `apm compile --validate --local-only`
+3. `apm run validate`
 4. Release: bump `apm.yml`, merge, push annotated tag `vX.Y.Z` (required); consumers bump pin
 
 Playbook [Authoring Project Rules](/guides/authoring-project-rules.md) for the opposite direction (harness → local `.mdc`).

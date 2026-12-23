@@ -37,7 +37,7 @@ For entity list and catalog screens (tables, cards, searchable inventories).
 - **Default:** create and edit open in an **overlay** (sheet or modal) from the toolbar — not a permanent large form above the list scroll area.
 - **Exceptions:** full-route forms, inline live controls (toggles, steppers), embedded quick-create inside pickers, pages where the whole route is the form.
 
-Pair overlay behavior with guide [Form Overlays on Lists](/okf/guides/form-overlays-on-lists.md).
+Pair overlay behavior with guide [Form Overlays on Lists](/guides/form-overlays-on-lists.md).
 
 ## Optional KPI strip
 

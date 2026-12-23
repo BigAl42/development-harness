@@ -12,5 +12,3 @@ source: okf/harness-rules/coding-principles.md
 3. Read and match project conventions
 4. Comments only for non-obvious logic (in English)
 5. Tests only when meaningful
-
-Source: `okf/harness-rules/coding-principles.md`

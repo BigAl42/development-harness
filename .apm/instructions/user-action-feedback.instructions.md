@@ -8,5 +8,3 @@ source: okf/harness-rules/user-action-feedback.md
 # Harness Rule: User Action Feedback
 
 Primary actions show pending → success or concrete failure near the control. Async returns structured results. Queued work shows status on the originating screen until durable outcome.
-
-Source: `okf/harness-rules/user-action-feedback.md`

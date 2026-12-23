@@ -1,0 +1,2 @@
+# Generated targets are ignored in this producer repo; avoid per-file marking churn.
+# apm: generated-marking off

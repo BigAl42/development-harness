@@ -1,0 +1,1 @@
+../../../../okf/guides/consumer-integration.md

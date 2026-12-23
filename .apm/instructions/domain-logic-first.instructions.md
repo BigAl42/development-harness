@@ -8,5 +8,3 @@ source: okf/harness-rules/domain-logic-first.md
 # Harness Rule: Domain Logic First
 
 Domain math in libs without DB/network. New metrics: calc + tests before UI. Parallel domains: no cross-imports in core libs except deliberate bridges; “apply” bridges must write state.
-
-Source: `okf/harness-rules/domain-logic-first.md`

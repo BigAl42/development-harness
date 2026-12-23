@@ -39,7 +39,7 @@ Applies to services that handle user data, credentials, or deploy to the public 
 
 - Keys and certs must be replaceable without code changes (env paths, volume mounts).  
 - Prefer shorter certificate TTL where operational cost allows.  
-- Track post-quantum migration in `okf/security/crypto-inventory.md` — playbook [Post-quantum readiness](/okf/guides/post-quantum-readiness.md).
+- Track post-quantum migration in `okf/security/crypto-inventory.md` — playbook [Post-quantum readiness](/guides/post-quantum-readiness.md).
 
 ## Custom cryptography
 

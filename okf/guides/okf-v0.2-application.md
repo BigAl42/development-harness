@@ -76,7 +76,7 @@ Use bundle-relative links: `[Title](/harness-rules/coding-principles.md)`.
 2. Validate frontmatter — at least `type`; set `generated` for agent-authored content
 3. Update `okf/index.md` and `okf/log.md`
 4. Mirror `.apm/instructions/` (`harnessRule` + `source` + scoped `applyTo` in frontmatter)
-5. Run `apm compile --validate`, then `apm install` — generates harness targets; **do not** edit `.cursor/rules/` manually
+5. Run `apm run validate` (APM structure plus `scripts/validate-okf.py`), then `apm install` — generates harness targets; **do not** edit `.cursor/rules/` manually
 6. If you bump **`apm.yml` `version:`** and README/consumer doc pins (`#vX.Y.Z`): after merge to `main`, **push Git tag `vX.Y.Z`** on that commit (annotated tag). Tag name must match the pin exactly. See [Harness Deployment — producer release](/reference/harness-deployment.md#producer-release-semver-tag).
 
 Write all bundle content in English — see [English Language](/harness-rules/english-language.md).

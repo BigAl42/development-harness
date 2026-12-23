@@ -8,5 +8,3 @@ source: okf/harness-rules/design-md.md
 # Harness Rule: DESIGN.md Visual Identity
 
 Before substantive UI work, read repo-root `DESIGN.md` (Google Labs format: YAML tokens + markdown rationale). Tokens are normative. If missing for a UI product, create it (skill `authoring-design-md`). Update DESIGN.md in the same PR as intentional visual changes. Lint with `npx @google/design.md lint DESIGN.md` when available. Product tokens stay in the consumer repo.
-
-Source: `okf/harness-rules/design-md.md`

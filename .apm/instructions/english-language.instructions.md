@@ -12,5 +12,3 @@ Write **all text and documentation in English**, unless the user explicitly requ
 In scope: README, OKF docs, code comments, commits, PRs, agent responses (default English).
 
 Exceptions: project i18n assets by design; user may ask for replies in their language.
-
-Source: `okf/harness-rules/english-language.md`
