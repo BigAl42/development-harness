@@ -4,13 +4,37 @@
 import argparse
 import json
 import math
+import os
 import re
 import shlex
 import subprocess
 import sys
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    package_root = Path(__file__).resolve().parents[1]
+    install_args = [
+        sys.executable,
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        str(package_root / "requirements-dev.txt"),
+    ]
+    if os.name == "nt":
+        cmd_command = subprocess.list2cmdline(install_args)
+        powershell_args = " ".join("'" + arg.replace("'", "''") + "'" for arg in install_args)
+        install_hint = f"cmd.exe:\n{cmd_command}\nPowerShell:\n& {powershell_args}"
+    else:
+        install_hint = shlex.join(install_args)
+    print(
+        "PyYAML is required for harness evaluation. Install it with:\n"
+        f"{install_hint}",
+        file=sys.stderr,
+    )
+    sys.exit(2)
 
 ROOT = Path(__file__).resolve().parents[1]
 EVALS = ROOT / "evals"

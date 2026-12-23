@@ -6,7 +6,7 @@ tags: [harness-rules, apm, deployment]
 status: stable
 generated:
   by: agent/cursor-cloud
-  at: 2026-08-12T18:15:00Z
+  at: 2026-12-23T16:23:49Z
 ---
 
 # Harness Deployment
@@ -110,7 +110,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.12.0
+    - BigAl42/development-harness#v0.12.1
   mcp: []
 ```
 

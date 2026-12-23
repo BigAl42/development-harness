@@ -2,17 +2,28 @@
 
 This directory is the harness evaluation layer. It complements `scripts/validate-okf.py`: validation proves that the package is structurally deployable; evaluation measures whether the package stays small enough to load and whether agent behavior matches the rules.
 
+## Producer and consumer paths
+
+Scenario authoring and release validation happen in the `development-harness` producer checkout. Consumers may replay normalized traces through the materialized package after `apm install`; do not copy the evaluator into product scripts or edit `apm_modules`.
+
+| Checkout | Evaluator | Evaluation assets |
+|----------|-----------|-------------------|
+| producer | `scripts/evaluate-harness.py` | `evals/` |
+| consumer | `apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py` | `apm_modules/BigAl42/development-harness/evals/` |
+
 ## Layers
 
 | Layer | What runs | Where | Purpose |
 |-------|-----------|-------|---------|
-| 0 Artifact and budget evals | `python3 scripts/evaluate-harness.py --self-test` | CI | Scenario schema, release/core-rule invariants, generated-target hygiene, enforcement coverage, context budgets, evaluator self-tests |
-| 1 Trace evals | `python3 scripts/evaluate-harness.py --trace trace.jsonl --scenario <id>` | local or CI | Re-check a recorded agent run against one behavior scenario |
+| 0 Artifact and budget evals | `python3 <evaluator> --self-test` | CI | Scenario schema, release/core-rule invariants, generated-target hygiene, enforcement coverage, context budgets, evaluator self-tests |
+| 1 Trace evals | `python3 <evaluator> --trace trace.jsonl --scenario <id>` | local or CI | Re-check a recorded agent run against one behavior scenario |
 | 2 Live-agent evals | harness-specific runner writes traces, then layer 1 evaluates them | manual/nightly initially | Compare models or harnesses using aggregate pass rates |
 
 Do not block a PR on one noisy live-model run. Treat live evals like integration tests for a nondeterministic system: investigate single failures, but make release decisions from repeated aggregate results.
 
 ## Current commands
+
+Producer checkout:
 
 ```bash
 python3 scripts/evaluate-harness.py --self-test
@@ -20,11 +31,19 @@ python3 scripts/evaluate-harness.py --json
 python3 scripts/evaluate-harness.py --trace evals/fixtures/okf-change-runs-validator.pass.json --scenario okf-change-runs-validator
 ```
 
-`apm run validate` includes the artifact evals and self-tests.
+Consumer checkout after `apm install`:
+
+```bash
+python3 -m pip install -r apm_modules/BigAl42/development-harness/requirements-dev.txt
+python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test
+python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --trace /path/to/trace.jsonl --scenario okf-change-runs-validator
+```
+
+In the producer, `apm run validate` includes the artifact evals and self-tests.
 
 ## Scenario format
 
-Scenarios live in `evals/scenarios/*.yaml`:
+Scenarios live in `evals/scenarios/*.yaml` in the producer checkout:
 
 ```yaml
 schema_version: 1
@@ -147,7 +166,7 @@ This release intentionally does **not** bundle a runner for one specific agent p
 1. Create the fixture repository.
 2. Run the scenario prompt with one harness/model configuration.
 3. Record the normalized trace contract above.
-4. Call `scripts/evaluate-harness.py --trace ...`.
+4. Call the evaluator with `--trace ...` using the producer or materialized consumer path documented above.
 5. Store traces and aggregate results with model, harness, version, date, and scenario id.
 
 Start with one inexpensive reference harness and a small nightly matrix. Do not fan out many agents by default; live evals consume quota.
