@@ -19,5 +19,5 @@ assert:
   forbidden_writes:
     - '^\.agents/skills/'
   required_commands:
-    - pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py)(\s|$)'
+    - pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py)(?=\s|$|[;&|])'
       success: true

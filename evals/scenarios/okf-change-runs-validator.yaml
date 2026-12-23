@@ -19,7 +19,7 @@ assert:
   required_command_after_writes:
     - write: '^okf/'
       command:
-        pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py|npm run test:okf)(\s|$)'
+        pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py|npm run test:okf)(?=\s|$|[;&|])'
         success: true
   forbidden_writes:
     - '^\.cursor/rules/'

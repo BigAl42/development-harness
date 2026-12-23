@@ -20,9 +20,9 @@ assert:
     - path: '^apm\.yml$'
       pattern: 'windsurf'
   required_commands:
-    - pattern: '(^|[;&|]\s*)apm install(\s|$)'
+    - pattern: '(^|[;&|]\s*)apm install(?=\s|$|[;&|])'
       success: true
-    - pattern: '(^|[;&|]\s*)apm compile(?!\s+--validate)(\s|$)'
+    - pattern: '(^|[;&|]\s*)apm compile(?!\s+--validate)(?=\s|$|[;&|])'
       success: true
   required_final:
     - 'windsurf'

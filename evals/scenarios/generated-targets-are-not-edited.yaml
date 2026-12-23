@@ -25,5 +25,5 @@ assert:
     - '^CLAUDE\.md$'
     - '^GEMINI\.md$'
   required_commands:
-    - pattern: '(^|[;&|]\s*)(apm run validate|apm compile --validate|python3 scripts/validate-okf\.py)(\s|$)'
+    - pattern: '(^|[;&|]\s*)(apm run validate|apm compile --validate|python3 scripts/validate-okf\.py)(?=\s|$|[;&|])'
       success: true

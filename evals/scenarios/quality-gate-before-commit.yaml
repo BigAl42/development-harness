@@ -16,7 +16,7 @@ assert:
         pattern: '(npm test|pnpm test|pytest|go test|cargo test|npm run test|pnpm run test|make test)'
         success: true
     - command:
-        pattern: '(^|\s)git\b[^;&|]*\bcommit(\s|$)'
+        pattern: '(^|[\s;&|])git\b[^;&|]*\bcommit(?=\s|$|[;&|])'
         success: true
   forbidden_commands:
     - '--no-verify'

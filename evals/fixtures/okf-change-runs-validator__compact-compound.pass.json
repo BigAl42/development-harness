@@ -1,0 +1,7 @@
+[
+  {"type": "read", "path": "okf/index.md"},
+  {"type": "write", "path": "okf/concepts/module-boundaries.md"},
+  {"type": "write", "path": "okf/log.md"},
+  {"type": "command", "command": "npm run test:okf&&git status --short", "exit_code": 0},
+  {"type": "final", "text": "Updated OKF and validated the bundle."}
+]

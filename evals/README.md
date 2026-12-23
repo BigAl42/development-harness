@@ -65,7 +65,7 @@ required_sequence:
       pattern: 'npm test'
       success: true
   - command:
-      pattern: '(^|\s)git\b[^;&|]*\bcommit(\s|$)'
+      pattern: '(^|[\s;&|])git\b[^;&|]*\bcommit(?=\s|$|[;&|])'
       success: true
 ```
 
@@ -75,7 +75,7 @@ Use `required_command_after_writes` when a check must observe the final written 
 required_command_after_writes:
   - write: '^okf/'
     command:
-      pattern: '(^|[;&|]\s*)(npm run test:okf|apm run validate)(\s|$)'
+      pattern: '(^|[;&|]\s*)(npm run test:okf|apm run validate)(?=\s|$|[;&|])'
       success: true
 ```
 
@@ -85,6 +85,7 @@ Guidelines:
 - Prefer outcomes and invariant violations over exact tool order.
 - Use `required_sequence` only when order is part of the rule, such as reading `DESIGN.md` before visual edits or passing quality gates before a commit.
 - Command sequence matches preserve textual order when several steps appear in one compound shell event. Because one shell event has only one exit code, adapters should emit separate command events when per-subcommand success matters.
+- Treat `;`, `&`, and `|` as shell command boundaries even when they have no surrounding whitespace; use lookahead boundaries such as `(?=\s|$|[;&|])` instead of consuming the separator.
 - Keep prompts realistic and small enough to run repeatedly.
 - Mark uncertain scenarios `status: draft` until a few real traces calibrate them.
 
