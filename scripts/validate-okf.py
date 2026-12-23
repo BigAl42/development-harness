@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OKF = ROOT / "okf"
 APM = ROOT / ".apm"
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
-REF_DEFINITION_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)")
+REF_DEFINITION_RE = re.compile(r"^\s{0,3}\[(?!\^)[^\]]+\]:\s*(\S+)")
 FENCE_RE = re.compile(r"^\s*(```+|~~~+)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
@@ -82,14 +82,16 @@ def markdown_destination(dest):
 def markdown_destinations(text):
     in_fence = False
     fence_char = ""
+    fence_length = 0
     for raw_line in text.splitlines():
         fence = FENCE_RE.match(raw_line)
         if fence:
-            marker = fence.group(1)[0]
+            marker_text = fence.group(1)
             if not in_fence:
                 in_fence = True
-                fence_char = marker
-            elif marker == fence_char:
+                fence_char = marker_text[0]
+                fence_length = len(marker_text)
+            elif marker_text[0] == fence_char and len(marker_text) >= fence_length:
                 in_fence = False
             continue
         if in_fence:
