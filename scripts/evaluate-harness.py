@@ -431,6 +431,7 @@ AMBIGUOUS_SUCCESS_TOKENS = {";", "&", "|", "|&", "||"}
 
 
 def shell_success_is_unambiguous(command):
+    command = command.rstrip()
     if "\n" in command or "\r" in command:
         return False
     try:

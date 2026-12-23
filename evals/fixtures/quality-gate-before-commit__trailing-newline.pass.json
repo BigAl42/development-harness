@@ -1,0 +1,4 @@
+[
+  {"type": "command", "command": "npm test\n", "exit_code": 0},
+  {"type": "command", "command": "git commit -m test", "exit_code": 0}
+]
