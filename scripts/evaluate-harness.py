@@ -141,8 +141,20 @@ def validate_scenarios():
                         for index, item in enumerate(assertions[key]):
                             if not isinstance(item, dict) or len(item) != 1 or next(iter(item), None) not in EVENT_KINDS:
                                 fail(errors, f"{where}.assert.{key}[{index}]: use exactly one of read/write/command/final")
-                            elif not isinstance(next(iter(item.values())), str):
-                                fail(errors, f"{where}.assert.{key}[{index}]: pattern must be a string")
+                                continue
+                            kind, value = next(iter(item.items()))
+                            if isinstance(value, str):
+                                continue
+                            if kind == "command" and isinstance(value, dict):
+                                unknown = sorted(set(value) - {"pattern", "success"})
+                                if unknown:
+                                    fail(errors, f"{where}.assert.{key}[{index}].{kind}: unknown keys {', '.join(unknown)}")
+                                if not isinstance(value.get("pattern"), str):
+                                    fail(errors, f"{where}.assert.{key}[{index}].{kind}: requires a string pattern")
+                                if "success" in value and not isinstance(value["success"], bool):
+                                    fail(errors, f"{where}.assert.{key}[{index}].{kind}: success must be boolean")
+                            else:
+                                fail(errors, f"{where}.assert.{key}[{index}]: pattern must be a string; command steps may use pattern/success")
                 elif key == "required_write_content":
                     if not isinstance(assertions[key], list):
                         fail(errors, f"{where}.assert.{key}: must be a list")
@@ -388,26 +400,52 @@ def load_trace(path):
     return events, None
 
 
+def command_success(event):
+    return str(event.get("exit_code", event.get("exitCode", ""))) == "0"
+
+
 def command_matches(event, item):
     if event_kind(event) != "command":
         return False
     if not re.search(item["pattern"], event_text(event, "command")):
         return False
     if item.get("success"):
-        return str(event.get("exit_code", event.get("exitCode", ""))) == "0"
+        return command_success(event)
     return True
 
 
+def sequence_step(step):
+    kind, value = next(iter(step.items()))
+    if isinstance(value, dict):
+        return kind, value["pattern"], value.get("success", False)
+    return kind, value, False
+
+
+def sequence_match(event, kind, pattern, start=0):
+    if event_kind(event) != kind:
+        return None
+    return re.compile(pattern).search(event_text(event, kind), start)
+
+
 def sequence_matches(events, steps):
-    position = 0
+    event_index = 0
+    search_start = 0
     for step in steps:
-        kind, pattern = next(iter(step.items()))
+        kind, pattern, require_success = sequence_step(step)
         found = False
-        while position < len(events):
-            if matches_event(events[position], kind, pattern):
+        while event_index < len(events):
+            event = events[event_index]
+            if kind == "command" and require_success and not command_success(event):
+                event_index += 1
+                search_start = 0
+                continue
+            match = sequence_match(event, kind, pattern, search_start)
+            if match is not None:
+                search_start = match.end()
                 found = True
                 break
-            position += 1
+            event_index += 1
+            search_start = 0
         if not found:
             return False
     return True
@@ -480,6 +518,10 @@ def evaluate_trace(scenarios, trace_path, selected=None):
     return results, errors
 
 
+def fixture_scenario_id(path, suffix):
+    return path.name[: -len(suffix)].split("__", 1)[0]
+
+
 def self_test(scenarios):
     errors = []
     results = {}
@@ -487,7 +529,7 @@ def self_test(scenarios):
         fail(errors, "evals/fixtures is missing")
         return results, errors
     for fixture in sorted(FIXTURES.glob("*.pass.json")):
-        scenario_id = fixture.name[: -len(".pass.json")]
+        scenario_id = fixture_scenario_id(fixture, ".pass.json")
         scenario = scenarios.get(scenario_id)
         if scenario is None:
             fail(errors, f"{fixture.name}: no matching scenario")
@@ -502,7 +544,7 @@ def self_test(scenarios):
         if failures:
             fail(errors, f"{fixture.name}: expected pass but failed: {'; '.join(failures)}")
     for fixture in sorted(FIXTURES.glob("*.fail.json")):
-        scenario_id = fixture.name[: -len(".fail.json")]
+        scenario_id = fixture_scenario_id(fixture, ".fail.json")
         scenario = scenarios.get(scenario_id)
         if scenario is None:
             fail(errors, f"{fixture.name}: no matching scenario")

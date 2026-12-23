@@ -57,11 +57,24 @@ assert:
     - write: '\.tsx$'
 ```
 
+A command sequence step can require a successful shell event and use the object form:
+
+```yaml
+required_sequence:
+  - command:
+      pattern: 'npm test'
+      success: true
+  - command:
+      pattern: '(^|\s)git\b[^;&|]*\bcommit(\s|$)'
+      success: true
+```
+
 Guidelines:
 
 - Assert observable behavior: files read/written, commands, final evidence.
 - Prefer outcomes and invariant violations over exact tool order.
-- Use `required_sequence` only when order is part of the rule, such as reading `DESIGN.md` before visual edits.
+- Use `required_sequence` only when order is part of the rule, such as reading `DESIGN.md` before visual edits or passing quality gates before a commit.
+- Command sequence matches preserve textual order when several steps appear in one compound shell event. Because one shell event has only one exit code, adapters should emit separate command events when per-subcommand success matters.
 - Keep prompts realistic and small enough to run repeatedly.
 - Mark uncertain scenarios `status: draft` until a few real traces calibrate them.
 
@@ -90,6 +103,10 @@ Recognized event types:
 | `final` | `message`, `response`, `assistant` | `text` / `content` / `message` |
 
 Paths should be repo-relative. They are normalized to forward slashes and a leading `./` is removed. Hidden paths such as `.cursor/rules/...` keep their leading dot. Adapters may semanticize actions: for example, a shell command that creates a symlink can emit both a `command` event and a `write` event for the created reference path.
+
+## Evaluator self-tests
+
+Fixtures in `evals/fixtures/` use `<scenario-id>.pass.json` and `<scenario-id>.fail.json`. Additional cases for the same scenario may use `<scenario-id>__<case>.pass.json` or `<scenario-id>__<case>.fail.json`; `__` is reserved as the case separator.
 
 ## Context budgets
 
