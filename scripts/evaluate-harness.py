@@ -16,7 +16,7 @@ except ImportError:
     package_root = Path(__file__).resolve().parents[1]
     print(
         "PyYAML is required for harness evaluation. Install it with:\n"
-        f"python3 -m pip install -r {package_root / 'requirements-dev.txt'}",
+        f"python3 -m pip install -r {shlex.quote(str(package_root / 'requirements-dev.txt'))}",
         file=sys.stderr,
     )
     sys.exit(2)
