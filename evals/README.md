@@ -34,6 +34,7 @@ python3 scripts/evaluate-harness.py --trace evals/fixtures/okf-change-runs-valid
 Consumer checkout after `apm install`:
 
 ```bash
+python3 -m pip install -r apm_modules/BigAl42/development-harness/requirements-dev.txt
 python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test
 python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --trace /path/to/trace.jsonl --scenario okf-change-runs-validator
 ```

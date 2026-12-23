@@ -10,7 +10,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    package_root = Path(__file__).resolve().parents[1]
+    print(
+        "PyYAML is required for harness evaluation. Install it with:\n"
+        f"python3 -m pip install -r {package_root / 'requirements-dev.txt'}",
+        file=sys.stderr,
+    )
+    sys.exit(2)
 
 ROOT = Path(__file__).resolve().parents[1]
 EVALS = ROOT / "evals"

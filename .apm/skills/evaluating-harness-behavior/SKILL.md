@@ -20,7 +20,9 @@ Use the playbook [Evaluating Harness Behavior](references/evaluating-harness-beh
 
 ## Do
 
-1. Run the artifact self-test. In the producer repo: `python3 scripts/evaluate-harness.py --self-test`. In a consumer after `apm install`: `python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test`.
+1. Run the artifact self-test:
+   - Producer: `python3 scripts/evaluate-harness.py --self-test`.
+   - Consumer after `apm install`: install the evaluator dependency with `python3 -m pip install -r apm_modules/BigAl42/development-harness/requirements-dev.txt`, then run `python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test`.
 2. Keep always-on context small; check the printed byte budgets.
 3. Assert observable behavior in traces: reads, writes, commands, final evidence.
 4. Prefer outcome invariants over exact tool order; use `required_sequence` only when ordering is the rule and `required_command_after_writes` when a check must observe final writes.

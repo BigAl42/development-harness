@@ -6,7 +6,7 @@ tags: [harness-rules, evaluation, behavioral-evals, playbook]
 status: experimental
 generated:
   by: agent/devin
-  at: 2026-12-23T16:23:49Z
+  at: 2026-12-23T16:28:24Z
 ---
 
 # Evaluating Harness Behavior
@@ -25,6 +25,7 @@ apm run validate
 Consumer checkout after `apm install`:
 
 ```bash
+python3 -m pip install -r apm_modules/BigAl42/development-harness/requirements-dev.txt
 python3 apm_modules/BigAl42/development-harness/scripts/evaluate-harness.py --self-test
 ```
 
