@@ -2,7 +2,7 @@
 
 ## 2026-12-23 (v0.11.0)
 
-* **Release v0.11.0**: deploy [Agent Principles](/harness-rules/agent-principles.md) as an always-on APM instruction; portable skill `references/` deployment; non-portable source links removed from instruction bodies; producer OKF/APM validator; automated floating `latest` tag; cleaner producer lockfile policy.
+* **Release v0.11.0**: deploy [Agent Principles](/harness-rules/agent-principles.md) as an always-on APM instruction; portable skill `references/` deployment; non-portable source links removed from instruction bodies; strict producer OKF/APM validator; automated floating `latest` tag; cleaner producer lockfile policy.
 
 ## 2026-12-07 (v0.10.0)
 

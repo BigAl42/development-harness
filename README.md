@@ -91,6 +91,7 @@ All documentation in this package is **English**.
 
 ```bash
 curl -sSL https://aka.ms/apm-unix | sh
+python3 -m pip install --user -r requirements-dev.txt
 apm install
 apm compile --validate   # frontmatter + structure; no writes with --validate
 ```

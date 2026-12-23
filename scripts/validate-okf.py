@@ -6,14 +6,23 @@ import os
 import re
 import sys
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 ROOT = Path(__file__).resolve().parents[1]
 OKF = ROOT / "okf"
 APM = ROOT / ".apm"
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+REF_DEFINITION_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)")
+FENCE_RE = re.compile(r"^\s*(```+|~~~+)")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 GENERATED_CONTEXT_NAMES = {"AGENTS.md", "CLAUDE.md", "GEMINI.md"}
 
 errors = []
+yaml_import_reported = False
 
 
 def fail(message):
@@ -26,25 +35,76 @@ def rel(path):
 
 def frontmatter(path):
     text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
+    lines = text.splitlines()
+    if not lines or lines[0] != "---":
         return None, text
-    end = text.find("\n---", 4)
-    if end == -1:
-        return None, text
-    return text[4:end], text
+    for index in range(1, len(lines)):
+        if lines[index] == "---":
+            return "\n".join(lines[1:index]), text
+    return None, text
 
 
-def key_value(fm, key):
-    match = re.search(rf"^{re.escape(key)}:\s*(.*?)\s*$", fm, re.MULTILINE)
-    return match.group(1) if match else None
+def yaml_mapping(path, fm):
+    global yaml_import_reported
+    if yaml is None:
+        if not yaml_import_reported:
+            fail("PyYAML is required for OKF validation; install requirements-dev.txt")
+            yaml_import_reported = True
+        return None
+    try:
+        data = yaml.safe_load(fm)
+    except yaml.YAMLError as exc:
+        fail(f"{rel(path)}: invalid YAML frontmatter: {exc}")
+        return None
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        fail(f"{rel(path)}: YAML frontmatter must be a mapping")
+        return None
+    return data
+
+
+def non_empty_string(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def strip_inline_code(line):
+    return INLINE_CODE_RE.sub("", line)
+
+
+def markdown_destination(dest):
+    dest = dest.strip().strip("<>")
+    if not dest or dest.startswith("#") or SCHEME_RE.match(dest):
+        return None
+    return dest.split("#", 1)[0]
 
 
 def markdown_destinations(text):
-    for match in LINK_RE.finditer(text):
-        dest = match.group(1).strip("<>")
-        if not dest or dest.startswith("#") or SCHEME_RE.match(dest):
+    in_fence = False
+    fence_char = ""
+    for raw_line in text.splitlines():
+        fence = FENCE_RE.match(raw_line)
+        if fence:
+            marker = fence.group(1)[0]
+            if not in_fence:
+                in_fence = True
+                fence_char = marker
+            elif marker == fence_char:
+                in_fence = False
             continue
-        yield dest.split("#", 1)[0]
+        if in_fence:
+            continue
+
+        line = strip_inline_code(raw_line)
+        for match in LINK_RE.finditer(line):
+            dest = markdown_destination(match.group(1))
+            if dest:
+                yield dest
+        ref = REF_DEFINITION_RE.match(line)
+        if ref:
+            dest = markdown_destination(ref.group(1))
+            if dest:
+                yield dest
 
 
 def validate_okf_frontmatter():
@@ -54,8 +114,12 @@ def validate_okf_frontmatter():
         fail("okf/index.md is missing")
     else:
         fm, _ = frontmatter(index)
-        if fm is None or not key_value(fm, "okf_version"):
+        if fm is None:
             fail("okf/index.md must declare okf_version in frontmatter")
+        else:
+            data = yaml_mapping(index, fm)
+            if data is not None and not data.get("okf_version"):
+                fail("okf/index.md must declare okf_version in frontmatter")
     if not log.exists():
         fail("okf/log.md is missing")
 
@@ -64,15 +128,21 @@ def validate_okf_frontmatter():
             continue
         if path == index or path == log:
             continue
+        if path.name == "index.md":
+            fm, _ = frontmatter(path)
+            if fm is not None:
+                fail(f"{rel(path)}: non-root index.md files must not carry frontmatter")
+            continue
         if path.name == "log.md":
-            fail(f"{rel(path)}: reserved log.md is only allowed at the OKF root")
             continue
         fm, _ = frontmatter(path)
         if fm is None:
             fail(f"{rel(path)}: missing parseable YAML frontmatter")
             continue
-        type_value = key_value(fm, "type")
-        if not type_value:
+        data = yaml_mapping(path, fm)
+        if data is None:
+            continue
+        if not non_empty_string(data.get("type")):
             fail(f"{rel(path)}: frontmatter requires a non-empty type")
 
 
@@ -132,12 +202,15 @@ def validate_instructions():
         if fm is None:
             fail(f"{rel(path)}: missing frontmatter")
             continue
+        data = yaml_mapping(path, fm)
+        if data is None:
+            continue
         for key in ("applyTo", "description", "harnessRule", "source"):
-            if not key_value(fm, key):
+            if not non_empty_string(data.get(key)):
                 fail(f"{rel(path)}: missing {key} in frontmatter")
-        source = key_value(fm, "source")
-        harness_rule = key_value(fm, "harnessRule")
-        if source:
+        source = data.get("source")
+        harness_rule = data.get("harnessRule")
+        if non_empty_string(source):
             source_path = ROOT / source
             if not source_path.exists():
                 fail(f"{rel(path)}: source does not exist: {source}")
@@ -151,10 +224,12 @@ def validate_skills():
         if fm is None:
             fail(f"{rel(path)}: missing frontmatter")
             continue
-        if key_value(fm, "name") != path.parent.name:
-            fail(f"{rel(path)}: skill name does not match directory {path.parent.name}")
-        if not key_value(fm, "description"):
-            fail(f"{rel(path)}: missing description")
+        data = yaml_mapping(path, fm)
+        if data is not None:
+            if data.get("name") != path.parent.name:
+                fail(f"{rel(path)}: skill name does not match directory {path.parent.name}")
+            if not non_empty_string(data.get("description")):
+                fail(f"{rel(path)}: missing description")
         for dest in markdown_destinations(text):
             if dest.startswith("/"):
                 fail(f"{rel(path)}: absolute local link {dest} is not portable into consumers")

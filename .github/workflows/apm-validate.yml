@@ -16,6 +16,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install validator dependencies
+        run: python3 -m pip install --user -r requirements-dev.txt
+
       - name: Validate APM primitives and OKF bundle
         run: |
           export PATH="/usr/local/bin:$PATH"
