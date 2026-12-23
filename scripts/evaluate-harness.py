@@ -4,6 +4,7 @@
 import argparse
 import json
 import math
+import os
 import re
 import shlex
 import subprocess
@@ -14,9 +15,20 @@ try:
     import yaml
 except ImportError:
     package_root = Path(__file__).resolve().parents[1]
+    install_args = [
+        sys.executable,
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        str(package_root / "requirements-dev.txt"),
+    ]
+    install_command = (
+        subprocess.list2cmdline(install_args) if os.name == "nt" else shlex.join(install_args)
+    )
     print(
         "PyYAML is required for harness evaluation. Install it with:\n"
-        f"python3 -m pip install -r {shlex.quote(str(package_root / 'requirements-dev.txt'))}",
+        f"{install_command}",
         file=sys.stderr,
     )
     sys.exit(2)
