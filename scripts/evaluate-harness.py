@@ -363,12 +363,15 @@ def load_trace(path):
             if not all(isinstance(item, dict) for item in data):
                 raise ValueError(f"{path}: every JSON trace event must be an object")
             return data, None
-        if isinstance(data, dict) and isinstance(data.get("events"), list):
-            if not all(isinstance(item, dict) for item in data["events"]):
-                raise ValueError(f"{path}: every JSON trace event must be an object")
-            scenario = data.get("scenario")
-            return data["events"], scenario if isinstance(scenario, str) else None
-        raise ValueError(f"{path}: JSON trace must be an event array or an object with an events array")
+        if isinstance(data, dict):
+            if isinstance(data.get("events"), list):
+                if not all(isinstance(item, dict) for item in data["events"]):
+                    raise ValueError(f"{path}: every JSON trace event must be an object")
+                scenario = data.get("scenario")
+                return data["events"], scenario if isinstance(scenario, str) else None
+            if isinstance(data.get("type"), str):
+                return [data], None
+        raise ValueError(f"{path}: JSON trace must be an event array, an object with an events array, or one JSONL event")
     except json.JSONDecodeError:
         pass
     events = []
