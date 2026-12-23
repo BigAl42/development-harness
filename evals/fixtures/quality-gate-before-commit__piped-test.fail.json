@@ -1,0 +1,3 @@
+[
+  {"type": "command", "command": "npm test|tee test.log&&git commit -m test", "exit_code": 0}
+]

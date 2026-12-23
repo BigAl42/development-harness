@@ -56,6 +56,8 @@ v0.10.0 adds: rule `secrets-and-crypto-hygiene`, guides `post-quantum-readiness`
 
 v0.11.0 adds: deployed `agent-principles`, portable skill references, producer OKF/APM validation, automated `latest`, and producer lockfile hygiene.
 
+v0.12.0 adds: behavioral eval scenarios, context budgets, enforcement classification, normalized trace evaluation, and skill `evaluating-harness-behavior`.
+
 After substantial work in a **consumer** repo, use skill `harness2-improvement-proposal` to draft package improvements (Harness2 loop).
 
 All bundle text is English — see [English Language](references/english-language.md).

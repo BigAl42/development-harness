@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-23 (v0.12.0)
+
+* **Release v0.12.0**: add [Harness Evaluation](/concepts/harness-evaluation.md), playbook [Evaluating Harness Behavior](/guides/evaluating-harness-behavior.md), skill `evaluating-harness-behavior`, context budgets, seven live-agent scenario definitions, enforcement classification, and normalized trace evaluation.
+
 ## 2026-12-23 (v0.11.0)
 
 * **Release v0.11.0**: deploy [Agent Principles](/harness-rules/agent-principles.md) as an always-on APM instruction; portable skill `references/` deployment; non-portable source links removed from instruction bodies; strict producer OKF/APM validator; automated floating `latest` tag; cleaner producer lockfile policy.

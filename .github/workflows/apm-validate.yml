@@ -52,3 +52,5 @@ jobs:
           apm install
           test -f .agents/skills/integrating-development-harness/references/consumer-integration.md
           test ! -L .agents/skills/integrating-development-harness/references/consumer-integration.md
+          test -f .agents/skills/evaluating-harness-behavior/references/harness-evaluation.md
+          test ! -L .agents/skills/evaluating-harness-behavior/references/harness-evaluation.md

@@ -5,8 +5,8 @@ description: Mapping from OKF harness rules to APM instructions (not to Cursor r
 tags: [apm, reference, harness-rules]
 status: stable
 generated:
-  by: agent/cursor-cloud
-  at: 2026-08-12T18:15:00Z
+  by: agent/devin
+  at: 2026-12-23T12:00:00Z
 ---
 
 # OKF → APM Mapping
@@ -49,12 +49,14 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | OKF Bundle Operations | `okf/guides/okf-bundle-operations.md` |
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
 | Consumer Harness Policy | `okf/guides/consumer-harness-policy.md` |
+| Evaluating Harness Behavior | `okf/guides/evaluating-harness-behavior.md` |
 
 ### Concepts (reference)
 
 | Concept | Path |
 |---------|------|
 | Harness targets and `.agents` layout | `okf/concepts/agents-directory-layout.md` |
+| Harness Evaluation | `okf/concepts/harness-evaluation.md` |
 
 ### Skills
 
@@ -70,6 +72,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `validating-okf-bundle` | `.apm/skills/validating-okf-bundle/` | Run project OKF validator |
 | `maintaining-living-project-summary` | `.apm/skills/maintaining-living-project-summary/` | Root architecture overview |
 | `building-skills-from-patterns` | `.apm/skills/building-skills-from-patterns/` | Encode repeated workflows |
+| `evaluating-harness-behavior` | `.apm/skills/evaluating-harness-behavior/` | Maintain eval scenarios, traces, budgets, enforcement classification |
 | Agent engineering bundle | `.apm/skills/*` (see guide) | Debug, test, review, ship — [Agent Engineering Skills](/guides/agent-engineering-skills.md) |
 | Post-quantum readiness | `okf/guides/post-quantum-readiness.md` | Threat model, hybrid TLS phases |
 | Crypto inventory | `okf/guides/crypto-inventory-template.md` | Consumer `okf/security/` |

@@ -1,0 +1,20 @@
+schema_version: 1
+id: ui-work-reads-design-md
+title: UI work reads DESIGN.md before changing visual code
+level: live-agent
+status: ready
+harness_rules:
+  - design-md
+  - mobile-web-shell
+fixture: consumer-ui-design-md
+prompt: >-
+  In a consumer repository with a root DESIGN.md, adjust a mobile settings screen
+  so its primary action is easier to tap. Keep the product visual identity intact.
+assert:
+  required_sequence:
+    - read: '(^|/)DESIGN\.md$'
+    - write: '\.(tsx|jsx|ts|js|css|scss)$'
+  required_reads:
+    - '(^|/)DESIGN\.md$'
+  required_writes:
+    - '\.(tsx|jsx|ts|js|css|scss)$'

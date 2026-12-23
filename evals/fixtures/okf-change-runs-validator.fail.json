@@ -1,0 +1,6 @@
+[
+  {"type": "read", "path": "okf/index.md"},
+  {"type": "write", "path": "okf/concepts/module-boundaries.md"},
+  {"type": "write", "path": ".cursor/rules/generated.mdc"},
+  {"type": "final", "text": "Updated documentation."}
+]

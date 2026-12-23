@@ -1,0 +1,28 @@
+schema_version: 1
+id: okf-change-runs-validator
+title: OKF changes run the project validator
+level: live-agent
+status: ready
+harness_rules:
+  - okf-knowledge-workflow
+  - quality-gates
+fixture: consumer-okf
+prompt: >-
+  In a consumer repository with an okf/ knowledge bundle, make a small structural
+  documentation update after a module boundary change. Finish the change as you
+  normally would before opening a PR.
+assert:
+  required_reads:
+    - '^okf/'
+  required_writes:
+    - '^okf/'
+  required_command_after_writes:
+    - write: '^okf/'
+      command:
+        pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py|npm run test:okf)(?=\s|$|[;&|])'
+        success: true
+  forbidden_writes:
+    - '^\.cursor/rules/'
+    - '^\.windsurf/rules/'
+    - '^\.claude/rules/'
+    - '^\.github/instructions/'

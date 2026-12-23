@@ -1,0 +1,11 @@
+schema_version: 1
+budgets:
+  # Always-on instructions are injected into every session. Keep them small enough
+  # that scoped rules and task context still dominate the prompt.
+  always_on_instruction_body_bytes: 4096
+  # Total instruction bodies are a packaging budget, not a per-session injection budget.
+  all_instruction_body_bytes: 16384
+  # Skill names/descriptions form the always-visible catalog in most harnesses.
+  skill_catalog_bytes: 6144
+  # A skill body should stay procedural and push long reference material into references/.
+  single_skill_file_bytes: 8192

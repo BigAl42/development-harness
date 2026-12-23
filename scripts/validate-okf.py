@@ -163,7 +163,7 @@ def validate_okf_links():
 
 
 def validate_repo_markdown_links():
-    paths = [ROOT / "README.md"] + sorted((ROOT / "docs").rglob("*.md"))
+    paths = [ROOT / "README.md"] + sorted((ROOT / "docs").rglob("*.md")) + sorted((ROOT / "evals").rglob("*.md"))
     for path in paths:
         if not path.exists():
             continue

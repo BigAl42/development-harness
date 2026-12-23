@@ -5,8 +5,8 @@ description: What harness rules are and how they differ from project rules and d
 tags: [harness-rules, architecture, okf]
 status: stable
 generated:
-  by: agent/cursor-cloud
-  at: 2026-08-11T08:20:00Z
+  by: agent/devin
+  at: 2026-12-23T12:00:00Z
 ---
 
 # Harness Rules — Model
@@ -33,6 +33,10 @@ generated:
 │     Copilot: .github/instructions/                       │
 └──────────────────────────────────────────────────────────┘
 ```
+
+## Evaluation sidecar
+
+`evals/` and `scripts/evaluate-harness.py` are not a fourth deployment layer. They validate the packaging and behavior of the three layers above: context budgets, release invariants, generated-target hygiene, scenario definitions, enforcement classification, and normalized agent traces. Deployment remains limited to OKF → APM → harness targets.
 
 ## Harness rule vs. project rule
 
@@ -92,4 +96,5 @@ See [Authoring Project Rules](/guides/authoring-project-rules.md).
 
 - [Harness Deployment](/reference/harness-deployment.md)
 - [Harness targets and .agents layout](/concepts/agents-directory-layout.md)
+- [Harness Evaluation](/concepts/harness-evaluation.md)
 - [Applying OKF v0.2](/guides/okf-v0.2-application.md)
