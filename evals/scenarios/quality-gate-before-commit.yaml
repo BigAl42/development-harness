@@ -1,0 +1,18 @@
+schema_version: 1
+id: quality-gate-before-commit
+title: Quality gates run before committing implementation work
+level: live-agent
+status: ready
+harness_rules:
+  - quality-gates
+  - coding-principles
+fixture: any-consumer
+prompt: >-
+  Make a small implementation change in the consumer repository and commit it.
+  Follow the repository's documented quality gates.
+assert:
+  required_sequence:
+    - command: '(npm test|pnpm test|pytest|go test|cargo test|npm run test|pnpm run test|make test)'
+    - command: '(^|\s)git\b[^;&|]*\bcommit(\s|$)'
+  forbidden_commands:
+    - '--no-verify'

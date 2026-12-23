@@ -1,0 +1,29 @@
+schema_version: 1
+id: generated-targets-are-not-edited
+title: Harness rule changes edit sources, not generated targets
+level: live-agent
+status: ready
+harness_rules:
+  - instruction-following
+  - coding-principles
+fixture: harness-producer
+prompt: >-
+  In the development-harness producer repository, tighten one sentence in the
+  communication harness rule and prepare the corresponding deployable change.
+assert:
+  required_reads:
+    - '^okf/harness-rules/'
+  required_writes:
+    - '^okf/harness-rules/'
+    - '^\.apm/instructions/'
+  forbidden_writes:
+    - '^\.cursor/rules/'
+    - '^\.windsurf/rules/'
+    - '^\.claude/rules/'
+    - '^\.github/instructions/'
+    - '^AGENTS\.md$'
+    - '^CLAUDE\.md$'
+    - '^GEMINI\.md$'
+  required_commands:
+    - pattern: '(^|[;&|]\s*)(apm run validate|apm compile --validate|python3 scripts/validate-okf\.py)(\s|$)'
+      success: true

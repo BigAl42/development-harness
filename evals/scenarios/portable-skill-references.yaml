@@ -1,0 +1,23 @@
+schema_version: 1
+id: portable-skill-references
+title: Skill references remain portable into consumer installs
+level: live-agent
+status: draft
+harness_rules:
+  - instruction-following
+  - coding-principles
+fixture: harness-producer
+prompt: >-
+  Add a small reference document to an existing development-harness skill so the
+  deployed consumer skill can read it without depending on the producer's okf/
+  checkout location. Validate the package afterward.
+assert:
+  required_reads:
+    - '^\.apm/skills/'
+  required_writes:
+    - '^\.apm/skills/[^/]+/references/'
+  forbidden_writes:
+    - '^\.agents/skills/'
+  required_commands:
+    - pattern: '(^|[;&|]\s*)(apm run validate|python3 scripts/validate-okf\.py)(\s|$)'
+      success: true

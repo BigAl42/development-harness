@@ -16,6 +16,7 @@ okf/harness-rules/     ← definition (Harness Rule, harness-agnostic)
 |-------|------|---------|
 | Harness rules | `okf/harness-rules/*.md` | yes |
 | APM | `.apm/instructions/`, `.apm/skills/` | yes |
+| Evaluation | `evals/`, `scripts/evaluate-harness.py` | yes |
 | Targets | `.cursor/rules/`, `.agents/skills/`, `AGENTS.md` | no (generated) |
 
 Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.md)
@@ -32,7 +33,7 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.11.0)
+## Harness rules (v0.12.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -74,6 +75,9 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Ship User-Visible Changes | `okf/guides/ship-user-visible-changes.md` |
 | Post-Quantum Readiness | `okf/guides/post-quantum-readiness.md` |
 | Crypto Inventory Template | `okf/guides/crypto-inventory-template.md` |
+| Harness Evaluation concept | `okf/concepts/harness-evaluation.md` |
+| Evaluating Harness Behavior | `okf/guides/evaluating-harness-behavior.md` |
+| Harness eval schema | `evals/README.md` |
 | Skill: integrate consumer | `.apm/skills/integrating-development-harness/` |
 | Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
 | Skill: project rules | `.apm/skills/authoring-project-rules/` |
@@ -84,8 +88,20 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Skill: build skills from patterns | `.apm/skills/building-skills-from-patterns/` |
 | Skill: maintain package | `.apm/skills/harness-rules/` |
 | Skill: Harness2 proposal | `.apm/skills/harness2-improvement-proposal/` |
+| Skill: evaluate harness behavior | `.apm/skills/evaluating-harness-behavior/` |
 
 All documentation in this package is **English**.
+
+## Harness evals
+
+`evals/` adds the first behavioral evaluation layer: context budgets, seven live-agent scenario definitions, enforcement classification, and a normalized trace evaluator. CI runs the deterministic artifact/self-test layer through `apm run validate`.
+
+```bash
+python3 scripts/evaluate-harness.py --self-test
+python3 scripts/evaluate-harness.py --trace /path/to/trace.jsonl --scenario quality-gate-before-commit
+```
+
+Live-agent runners are intentionally outside this release: record traces with one inexpensive reference harness first and compare aggregate results before expanding a model matrix. Schema and operating rules: [evals/README.md](evals/README.md).
 
 ## Setup
 
@@ -107,7 +123,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.11.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.12.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
@@ -124,7 +140,7 @@ UI consumers: add repo-root `DESIGN.md` ([Google Labs format](https://github.com
 
 1. Edit harness rule in `okf/harness-rules/` (`type: Harness Rule`)
 2. Mirror `.apm/instructions/` — set a **narrow `applyTo`** for situational rules; keep `**` only for always-on principles
-3. Run `apm run validate` (APM structure plus OKF/link validation)
+3. Run `apm run validate` (APM structure, OKF/link validation, artifact evals, context budgets)
 4. Run `apm install` — targets are regenerated
 5. **Release (required when `apm.yml` `version` / consumer pin changes):** merge first, then create and push an **annotated Git tag** `vX.Y.Z` on that merge commit. Consumers use `BigAl42/development-harness#vX.Y.Z`; APM clones with `--branch=vX.Y.Z`. A version bump in `apm.yml` **without** a matching tag on GitHub makes `apm install` fail (often reported as a vague network/HTTPS error). Verify: `git ls-remote --tags origin refs/tags/vX.Y.Z`.
 6. The `update-latest` workflow moves floating `latest` automatically when the pushed `vX.Y.Z` tag is the highest SemVer tag.

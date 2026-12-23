@@ -1,0 +1,85 @@
+schema_version: 1
+# Classification target for each harness rule. Guidance remains model judgment;
+# partially-enforceable rules have some deterministic checks; consumer-enforced
+# rules must be wired into the consumer's own tests, CI, hooks, or runtime policy.
+rules:
+  agent-principles:
+    mode: guidance
+    mechanisms: [behavioral-evals]
+    rationale: Autonomy and intent reasoning require judgment and cannot be reduced to a generic deterministic check.
+  cli-agent-friendly:
+    mode: consumer-enforced
+    mechanisms: [cli-contract-tests, consumer-ci]
+    rationale: The harness can state the contract, but only the consumer knows its CLI commands and semantics.
+  coding-principles:
+    mode: guidance
+    mechanisms: [code-review, behavioral-evals]
+    rationale: Minimal scope and convention matching depend on the surrounding diff and project context.
+  communication:
+    mode: guidance
+    mechanisms: [behavioral-evals]
+    rationale: Response quality and proportional detail are contextual; only selected formatting invariants are testable.
+  context-reasoning:
+    mode: guidance
+    mechanisms: [behavioral-evals]
+    rationale: Correctly interpreting steering depends on the conversation rather than repository artifacts.
+  design-md:
+    mode: partially-enforceable
+    mechanisms: [design-md-lint, artifact-evals, ui-review]
+    rationale: Presence and structure of DESIGN.md are checkable; correct visual judgment still needs review.
+  domain-logic-first:
+    mode: guidance
+    mechanisms: [architecture-review, consumer-tests]
+    rationale: Module boundaries and purity require design judgment, although consumers can test selected domains.
+  english-language:
+    mode: partially-enforceable
+    mechanisms: [text-lint, behavioral-evals]
+    rationale: Language choice is often detectable, but project i18n and explicit user language requests are exceptions.
+  instruction-following:
+    mode: guidance
+    mechanisms: [behavioral-evals]
+    rationale: Whether all instructions were followed depends on the full instruction hierarchy and task context.
+  integration-path-verification:
+    mode: consumer-enforced
+    mechanisms: [consumer-e2e-tests, release-checklists, behavioral-evals]
+    rationale: Only the consumer can define the realistic UI, persistence, sync, and reload path.
+  interactive-crud-completeness:
+    mode: consumer-enforced
+    mechanisms: [consumer-e2e-tests, ui-contract-tests]
+    rationale: The consumer knows which entities and operations are user-visible and destructive.
+  list-catalog-ux:
+    mode: guidance
+    mechanisms: [ui-review, consumer-e2e-tests]
+    rationale: Search/filter and row composition are pattern guidance unless a product adopts concrete UI tests.
+  mobile-web-shell:
+    mode: partially-enforceable
+    mechanisms: [visual-regression-tests, responsive-e2e-tests]
+    rationale: Viewport behavior can be tested, but some touch and overlay tradeoffs remain design judgment.
+  okf-knowledge-workflow:
+    mode: partially-enforceable
+    mechanisms: [okf-validator, behavioral-evals, consumer-ci]
+    rationale: Bundle structure and freshness are checkable; whether knowledge is semantically correct still requires judgment.
+  quality-gates:
+    mode: consumer-enforced
+    mechanisms: [consumer-ci, pre-commit-hooks]
+    rationale: The concrete test and build commands are project-specific by design.
+  secrets-and-crypto-hygiene:
+    mode: partially-enforceable
+    mechanisms: [secret-scanning, dependency-scanning, transport-config-review]
+    rationale: Committed secrets and weak configuration are checkable; cryptographic design still needs expert review.
+  sharing-privacy:
+    mode: consumer-enforced
+    mechanisms: [rbac-tests, api-contract-tests, consumer-ci]
+    rationale: Membership and invite behavior are product-specific security properties.
+  user-action-feedback:
+    mode: consumer-enforced
+    mechanisms: [consumer-e2e-tests, ui-contract-tests]
+    rationale: Only the consumer can determine which user actions need visible success or failure feedback.
+  view-navigation-and-drilldowns:
+    mode: guidance
+    mechanisms: [ui-review, behavioral-evals]
+    rationale: Navigation architecture depends on product information architecture and user workflows.
+  web-push-privacy:
+    mode: partially-enforceable
+    mechanisms: [secret-scanning, consumer-e2e-tests, privacy-review]
+    rationale: Signing secrets and endpoint hygiene are checkable; user preference semantics are consumer-specific.

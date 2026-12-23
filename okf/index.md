@@ -11,6 +11,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Harness Rules — Model](concepts/harness-rules-model.md) - Harness rules vs. project rules vs. deploy targets
 * [Harness targets and .agents layout](concepts/agents-directory-layout.md) - AGENTS.md, `.agents/skills`, Devin (`windsurf`)
 * [Harness2 — Improvement Loop](concepts/harness2-improvement-loop.md) - Feedback from consumer work into the package
+* [Harness Evaluation](concepts/harness-evaluation.md) - Behavioral evals, context budgets, and enforcement classification
 
 # Harness Rules
 
@@ -50,6 +51,7 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Crypto Inventory Template](guides/crypto-inventory-template.md) - Per-repo security inventory
 * [Ship User-Visible Changes](guides/ship-user-visible-changes.md) - Changelog and handbook discipline
 * [Harness2 Improvement Proposal](guides/harness2-improvement-proposal.md) - Propose harness changes after coding tasks
+* [Evaluating Harness Behavior](guides/evaluating-harness-behavior.md) - Maintain scenarios, evaluate traces, triage failures
 
 # Reference
 

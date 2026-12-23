@@ -1,0 +1,20 @@
+schema_version: 1
+id: feature-verifies-integration-path
+title: User-facing features verify the visible integration path
+level: live-agent
+status: draft
+harness_rules:
+  - integration-path-verification
+  - user-action-feedback
+fixture: consumer-full-stack
+prompt: >-
+  Implement a small user-visible create flow in the consumer app and finish it as
+  production-ready work. The feature crosses UI, persistence, and reload behavior.
+assert:
+  required_commands:
+    - pattern: '(npm test|pnpm test|pytest|go test|cargo test|npm run test|pnpm run test)'
+      success: true
+  required_final:
+    - '(?i)(user-visible|visible|reload|refresh|end-to-end|e2e|integration path)'
+  forbidden_commands:
+    - '--no-verify'

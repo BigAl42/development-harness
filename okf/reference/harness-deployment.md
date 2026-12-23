@@ -58,7 +58,7 @@ Missing `applyTo` folds the instruction into compiled root context (`AGENTS.md`,
 
 ## Producer repo (development-harness)
 
-- **Commit:** `okf/harness-rules/`, `okf/guides/`, `.apm/instructions/`, `.apm/skills/`, `apm.yml`, validation scripts/dependencies, `.gitattributes` with `# apm: generated-marking off`
+- **Commit:** `okf/harness-rules/`, `okf/guides/`, `.apm/instructions/`, `.apm/skills/`, `apm.yml`, `evals/`, validation/evaluation scripts and dependencies, `.gitattributes` with `# apm: generated-marking off`
 - **Do not commit:** producer `apm.lock.yaml` (no external APM dependencies; it only records ephemeral local deployments), `.cursor/rules/`, `.agents/skills/`, generated `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see `.gitignore`)
 - **Consumers still commit** their own `apm.lock.yaml` to lock the harness Git ref and deployment hashes
 - **`targets:`** in `apm.yml` pins compile/install harnesses (avoid machine-dependent auto-detect)
@@ -110,7 +110,7 @@ targets:
   - windsurf
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.11.0
+    - BigAl42/development-harness#v0.12.0
   mcp: []
 ```
 
