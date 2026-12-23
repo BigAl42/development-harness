@@ -8,5 +8,3 @@ source: okf/harness-rules/web-push-privacy.md
 # Harness Rule: Web Push Privacy
 
 No broadcast-to-all push. Send per user with enabled prefs + subscription. Separate preference categories. Delete 404/410 endpoints. Never commit push signing / private secrets. Include push data in export/delete paths.
-
-Source: `okf/harness-rules/web-push-privacy.md`

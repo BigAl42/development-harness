@@ -12,20 +12,43 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install APM CLI
-        run: curl -sSL https://aka.ms/apm-unix | sh
+        run: curl -sSL https://aka.ms/apm-unix | sh -s -- @v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate APM primitives
+      - name: Install validator dependencies
         run: |
-          export PATH="/usr/local/bin:$PATH"
+          python3 -m venv "$RUNNER_TEMP/okf-venv"
+          "$RUNNER_TEMP/okf-venv/bin/pip" install -r requirements-dev.txt
+          echo "$RUNNER_TEMP/okf-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Validate APM primitives and OKF bundle
+        run: |
+          export PATH="$PATH:/usr/local/bin"
           apm --version
           apm compile --validate --local-only
           apm run validate
 
-      - name: Install smoke (cursor,claude,copilot)
+      - name: Install smoke (all declared targets)
         run: |
-          export PATH="/usr/local/bin:$PATH"
-          apm install -t cursor,claude,copilot
+          export PATH="$PATH:/usr/local/bin"
+          apm install
           test -f .cursor/rules/mobile-web-shell.mdc
+          test -f .windsurf/rules/mobile-web-shell.md
           ls .claude/rules/ | grep -q mobile-web-shell
           grep -q 'globs:' .cursor/rules/mobile-web-shell.mdc
           grep -q 'okf' .cursor/rules/okf-knowledge-workflow.mdc
+
+      - name: Consumer reference smoke
+        run: |
+          export PATH="$PATH:/usr/local/bin"
+          smoke="$RUNNER_TEMP/harness-consumer-smoke"
+          rm -rf "$smoke"
+          mkdir -p "$smoke"
+          cd "$smoke"
+          printf '%s\n' 'name: harness-consumer-smoke' 'version: 0.0.0' 'targets: [cursor]' 'dependencies:' '  apm:' > apm.yml
+          printf '    - %s\n' "$GITHUB_WORKSPACE" >> apm.yml
+          printf '%s\n' '  mcp: []' >> apm.yml
+          apm install
+          test -f .agents/skills/integrating-development-harness/references/consumer-integration.md
+          test ! -L .agents/skills/integrating-development-harness/references/consumer-integration.md

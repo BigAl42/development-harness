@@ -14,5 +14,3 @@ Follow **all** instructions from user rules, tool descriptions, system reminders
 - Use MCP tools when they fit the task
 
 Priority: user > project rules > harness rules > best practices.
-
-Source: `okf/harness-rules/instruction-following.md`

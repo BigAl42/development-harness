@@ -1,6 +1,9 @@
 # APM package cache
 apm_modules/
 
+# Producer-local APM install ledger (consumers commit their own lockfile)
+apm.lock.yaml
+
 # Generated harness targets (source of truth: okf/harness-rules/ + .apm/)
 .cursor/rules/
 .cursor/agents/
@@ -15,6 +18,8 @@ apm_modules/
 .kiro/
 .grok/
 .opencode/
+.gemini/
+.apm-local/
 AGENTS.md
 CLAUDE.md
 GEMINI.md

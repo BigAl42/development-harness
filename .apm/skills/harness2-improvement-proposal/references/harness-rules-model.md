@@ -1,0 +1,1 @@
+../../../../okf/concepts/harness-rules-model.md

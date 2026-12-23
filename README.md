@@ -32,11 +32,11 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.10.0)
+## Harness rules (v0.11.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
-| Agent Principles | `okf/harness-rules/agent-principles.md` | (skill) |
+| Agent Principles | `okf/harness-rules/agent-principles.md` | `**` |
 | English Language | `okf/harness-rules/english-language.md` | `**` |
 | Instruction Following | `okf/harness-rules/instruction-following.md` | `**` |
 | Communication | `okf/harness-rules/communication.md` | `**` |
@@ -91,6 +91,7 @@ All documentation in this package is **English**.
 
 ```bash
 curl -sSL https://aka.ms/apm-unix | sh
+python3 -m pip install --user -r requirements-dev.txt
 apm install
 apm compile --validate   # frontmatter + structure; no writes with --validate
 ```
@@ -106,7 +107,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.10.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.11.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
@@ -123,12 +124,12 @@ UI consumers: add repo-root `DESIGN.md` ([Google Labs format](https://github.com
 
 1. Edit harness rule in `okf/harness-rules/` (`type: Harness Rule`)
 2. Mirror `.apm/instructions/` — set a **narrow `applyTo`** for situational rules; keep `**` only for always-on principles
-3. Run `apm compile --validate` (or `apm run validate`)
+3. Run `apm run validate` (APM structure plus OKF/link validation)
 4. Run `apm install` — targets are regenerated
 5. **Release (required when `apm.yml` `version` / consumer pin changes):** merge first, then create and push an **annotated Git tag** `vX.Y.Z` on that merge commit. Consumers use `BigAl42/development-harness#vX.Y.Z`; APM clones with `--branch=vX.Y.Z`. A version bump in `apm.yml` **without** a matching tag on GitHub makes `apm install` fail (often reported as a vague network/HTTPS error). Verify: `git ls-remote --tags origin refs/tags/vX.Y.Z`.
-6. Optional: move floating `latest` to the same commit (`git tag -f -a latest <commit> -m "…" && git push -f origin latest`).
+6. The `update-latest` workflow moves floating `latest` automatically when the pushed `vX.Y.Z` tag is the highest SemVer tag.
 
-Details: [Harness Deployment — producer release](/okf/reference/harness-deployment.md#producer-release-semver-tag)
+Details: [Harness Deployment — producer release](okf/reference/harness-deployment.md#producer-release-semver-tag)
 
 ## Links
 

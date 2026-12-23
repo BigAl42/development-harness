@@ -10,5 +10,3 @@ source: okf/harness-rules/communication.md
 Code citations as `startLine:endLine:filepath`. Opening fence on its own line. Full URLs/paths. Precise prose proportional to task. Bold/backticks sparingly.
 
 Write in English (see english-language harness rule).
-
-Source: `okf/harness-rules/communication.md`

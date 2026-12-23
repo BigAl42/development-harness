@@ -34,7 +34,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/integration-path-verification.md` | `integration-path-verification.instructions.md` | integration-path-verification | `**` |
 | `harness-rules/cli-agent-friendly.md` | `cli-agent-friendly.instructions.md` | cli-agent-friendly | CLI paths |
 | `harness-rules/secrets-and-crypto-hygiene.md` | `secrets-and-crypto-hygiene.instructions.md` | secrets-and-crypto-hygiene | env, deploy, okf/security |
-| `harness-rules/agent-principles.md` | Skill `harness-rules` (reference) | agent-principles | — |
+| `harness-rules/agent-principles.md` | `agent-principles.instructions.md` | agent-principles | `**` |
 | `guides/okf-v0.2-application.md` | `okf-v0.2-application.instructions.md` | okf-v0.2-application | `okf/**`, `.apm/**`, `apm.yml` |
 | `guides/consumer-integration.md` | `consumer-integration.instructions.md` | consumer-integration | `apm.yml`, lockfile, AGENTS, local rules |
 | `guides/design-md-application.md` | `design-md-application.instructions.md` | design-md-application | DESIGN.md, apm.yml |
