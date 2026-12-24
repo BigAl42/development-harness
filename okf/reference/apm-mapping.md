@@ -22,7 +22,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/context-reasoning.md` | `context-reasoning.instructions.md` | context-reasoning | `**` |
 | `harness-rules/quality-gates.md` | `quality-gates.instructions.md` | quality-gates | `**` |
 | `harness-rules/hard-invariants.md` | `hard-invariants.instructions.md` | hard-invariants | rules, invariants, workflows, hooks |
-| `harness-rules/data-migration-safety.md` | `data-migration-safety.instructions.md` | data-migration-safety | migrations, schema, db, backup/restore |
+| `harness-rules/data-migration-safety.md` | `data-migration-safety.instructions.md` | data-migration-safety | `**` |
 | `harness-rules/loop-and-cost-budgets.md` | `loop-and-cost-budgets.instructions.md` | loop-and-cost-budgets | `**` |
 | `harness-rules/okf-knowledge-workflow.md` | `okf-knowledge-workflow.instructions.md` | okf-knowledge-workflow | `okf/**` |
 | `harness-rules/domain-logic-first.md` | `domain-logic-first.instructions.md` | domain-logic-first | lib + test scripts |

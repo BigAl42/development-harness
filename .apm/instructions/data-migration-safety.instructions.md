@@ -1,5 +1,5 @@
 ---
-applyTo: "**/migrations/**,**/migration*,**/schema*,**/db/**,**/database/**,**/seed*,**/backup*,**/restore*"
+applyTo: "**"
 description: "Harness Rule: Preserve user data; destructive production operations require explicit approval and recovery planning"
 harnessRule: data-migration-safety
 source: okf/harness-rules/data-migration-safety.md

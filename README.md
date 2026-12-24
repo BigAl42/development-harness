@@ -45,7 +45,7 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Context Reasoning | `okf/harness-rules/context-reasoning.md` | `**` |
 | Quality Gates (template) | `okf/harness-rules/quality-gates.md` | `**` |
 | Hard Invariants | `okf/harness-rules/hard-invariants.md` | rules / invariants / workflows / hooks |
-| Data Migration Safety | `okf/harness-rules/data-migration-safety.md` | migrations / schema / backup |
+| Data Migration Safety | `okf/harness-rules/data-migration-safety.md` | `**` |
 | Loop and Cost Budgets | `okf/harness-rules/loop-and-cost-budgets.md` | `**` |
 | OKF Knowledge Workflow | `okf/harness-rules/okf-knowledge-workflow.md` | `okf/**` |
 | Domain Logic First | `okf/harness-rules/domain-logic-first.md` | lib + test scripts |
