@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-24 (v0.13.0)
+
+* **Release v0.13.0**: add [Hard Invariants](/harness-rules/hard-invariants.md) with skill `authoring-invariants`, skill `planning-and-specifying-changes`, [Data Migration Safety](/harness-rules/data-migration-safety.md), and [Loop and Cost Budgets](/harness-rules/loop-and-cost-budgets.md); sharpen `grinding-until-pass` with earlier stall detection.
+
 ## 2026-12-23 (v0.12.1)
 
 * **Release v0.12.1**: make `evaluating-harness-behavior` consumer-aware by documenting the materialized `apm_modules` evaluator path, separating producer scenario authoring from consumer trace replay, and shipping the eval trace schema as a portable skill reference.

@@ -26,14 +26,14 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 | Tier | Examples |
 |------|----------|
 | 1 Agent meta | English, instruction following, communication, context, agent principles |
-| 2 Engineering | Coding principles, quality gates, domain logic first, integration path, CLI agent friendly, secrets and crypto hygiene |
+| 2 Engineering | Coding principles, quality gates, hard invariants, data migration safety, loop/cost budgets, domain logic first, integration path, CLI agent friendly, secrets and crypto hygiene |
 | 3 Cross-product | Sharing/web push privacy, mobile web shell, DESIGN.md |
 | 4 UI patterns | View navigation/drilldowns, CRUD completeness, user action feedback |
 | 5 Process | Consumer integration, authoring project rules, OKF workflow, Harness2 proposals |
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.12.1)
+## Harness rules (v0.13.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -44,6 +44,9 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Coding Principles | `okf/harness-rules/coding-principles.md` | `**` |
 | Context Reasoning | `okf/harness-rules/context-reasoning.md` | `**` |
 | Quality Gates (template) | `okf/harness-rules/quality-gates.md` | `**` |
+| Hard Invariants | `okf/harness-rules/hard-invariants.md` | rules / invariants / workflows / hooks |
+| Data Migration Safety | `okf/harness-rules/data-migration-safety.md` | `**` |
+| Loop and Cost Budgets | `okf/harness-rules/loop-and-cost-budgets.md` | `**` |
 | OKF Knowledge Workflow | `okf/harness-rules/okf-knowledge-workflow.md` | `okf/**` |
 | Domain Logic First | `okf/harness-rules/domain-logic-first.md` | lib + test scripts |
 | Sharing Privacy | `okf/harness-rules/sharing-privacy.md` | acl / invite / membership |
@@ -81,6 +84,8 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Skill: integrate consumer | `.apm/skills/integrating-development-harness/` |
 | Skill: DESIGN.md | `.apm/skills/authoring-design-md/` |
 | Skill: project rules | `.apm/skills/authoring-project-rules/` |
+| Skill: hard invariants | `.apm/skills/authoring-invariants/` |
+| Skill: planning/specification | `.apm/skills/planning-and-specifying-changes/` |
 | Skill: OKF baseline | `.apm/skills/capturing-okf-baseline/` |
 | Skill: OKF update | `.apm/skills/updating-okf-knowledge/` |
 | Skill: OKF validate | `.apm/skills/validating-okf-bundle/` |
@@ -94,7 +99,7 @@ All documentation in this package is **English**.
 
 ## Harness evals
 
-`evals/` adds the first behavioral evaluation layer: context budgets, seven live-agent scenario definitions, enforcement classification, and a normalized trace evaluator. CI runs the deterministic artifact/self-test layer through `apm run validate`.
+`evals/` adds the behavioral evaluation layer: context budgets, eight live-agent scenario definitions, enforcement classification, and a normalized trace evaluator. CI runs the deterministic artifact/self-test layer through `apm run validate`.
 
 ```bash
 python3 scripts/evaluate-harness.py --self-test
@@ -123,7 +128,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.12.1   # preferred: pin a release
+    - BigAl42/development-harness#v0.13.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```

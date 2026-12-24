@@ -22,6 +22,9 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Coding Principles](harness-rules/coding-principles.md) - Scope, conventions, tests
 * [Context Reasoning](harness-rules/context-reasoning.md) - Intent from conversation history
 * [Quality Gates](harness-rules/quality-gates.md) - Tests/build before commit (template)
+* [Hard Invariants](harness-rules/hard-invariants.md) - Non-negotiables with honest enforcement
+* [Data Migration Safety](harness-rules/data-migration-safety.md) - Additive migrations, rollback, approval for destructive operations
+* [Loop and Cost Budgets](harness-rules/loop-and-cost-budgets.md) - Bounded retries, watchers, and agent fan-out
 * [OKF Knowledge Workflow](harness-rules/okf-knowledge-workflow.md) - Consume/maintain `okf/` in consumer repos
 * [Domain Logic First](harness-rules/domain-logic-first.md) - Pure calc, metrics before UI, module isolation
 * [Sharing Privacy](harness-rules/sharing-privacy.md) - Membership-scoped share, invite-only
