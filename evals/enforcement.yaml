@@ -63,6 +63,18 @@ rules:
     mode: consumer-enforced
     mechanisms: [consumer-ci, pre-commit-hooks]
     rationale: The concrete test and build commands are project-specific by design.
+  hard-invariants:
+    mode: partially-enforceable
+    mechanisms: [policy-lint, consumer-ci, hooks-or-deny-rules, behavioral-evals]
+    rationale: Presence of invariant declarations and selected checks is deterministic, but deciding what truly is non-negotiable requires judgment.
+  data-migration-safety:
+    mode: consumer-enforced
+    mechanisms: [migration-tests, approval-gates, backup-verification, consumer-ci]
+    rationale: Destructive production operations and recovery paths depend on the consumer's database, environment, and deployment controls.
+  loop-and-cost-budgets:
+    mode: partially-enforceable
+    mechanisms: [runtime-limits, hook-configuration, behavioral-evals]
+    rationale: Iteration caps and fan-out settings can be configured deterministically, while stall detection and escalation quality remain contextual.
   secrets-and-crypto-hygiene:
     mode: partially-enforceable
     mechanisms: [secret-scanning, dependency-scanning, transport-config-review]

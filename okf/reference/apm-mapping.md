@@ -21,6 +21,9 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/coding-principles.md` | `coding-principles.instructions.md` | coding-principles | `**` |
 | `harness-rules/context-reasoning.md` | `context-reasoning.instructions.md` | context-reasoning | `**` |
 | `harness-rules/quality-gates.md` | `quality-gates.instructions.md` | quality-gates | `**` |
+| `harness-rules/hard-invariants.md` | `hard-invariants.instructions.md` | hard-invariants | rules, invariants, workflows, hooks |
+| `harness-rules/data-migration-safety.md` | `data-migration-safety.instructions.md` | data-migration-safety | migrations, schema, db, backup/restore |
+| `harness-rules/loop-and-cost-budgets.md` | `loop-and-cost-budgets.instructions.md` | loop-and-cost-budgets | `**` |
 | `harness-rules/okf-knowledge-workflow.md` | `okf-knowledge-workflow.instructions.md` | okf-knowledge-workflow | `okf/**` |
 | `harness-rules/domain-logic-first.md` | `domain-logic-first.instructions.md` | domain-logic-first | lib + test scripts |
 | `harness-rules/sharing-privacy.md` | `sharing-privacy.instructions.md` | sharing-privacy | acl / invite / membership |
@@ -66,6 +69,8 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `integrating-development-harness` | `.apm/skills/integrating-development-harness/` | Wire this package into a consumer repo |
 | `authoring-design-md` | `.apm/skills/authoring-design-md/` | Create/update consumer root DESIGN.md |
 | `authoring-project-rules` | `.apm/skills/authoring-project-rules/` | Consumer `.mdc` without harness dupes |
+| `authoring-invariants` | `.apm/skills/authoring-invariants/` | Declare and enforce consumer hard invariants |
+| `planning-and-specifying-changes` | `.apm/skills/planning-and-specifying-changes/` | Plan/spec non-trivial changes before implementation |
 | `harness2-improvement-proposal` | `.apm/skills/harness2-improvement-proposal/` | Draft harness package improvements after tasks |
 | `capturing-okf-baseline` | `.apm/skills/capturing-okf-baseline/` | OKF full resync |
 | `updating-okf-knowledge` | `.apm/skills/updating-okf-knowledge/` | OKF incremental update |
