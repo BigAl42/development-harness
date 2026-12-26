@@ -38,6 +38,8 @@ Portable **Harness Rules** as an OKF v0.2 bundle. APM derives instructions and d
 * [Integration Path Verification](harness-rules/integration-path-verification.md) - E2E product path before ship
 * [CLI Agent Friendly](harness-rules/cli-agent-friendly.md) - JSON, exit codes, idempotency
 * [Secrets and Crypto Hygiene](harness-rules/secrets-and-crypto-hygiene.md) - TLS, secrets, rotation, PQC agility
+* [Safety-Critical Hardware Prototypes](harness-rules/safety-critical-hardware-prototypes.md) - Hazardous-energy separation, protection topology, strain relief, expert review
+* [Agentic CAD and Print Validation](harness-rules/agentic-cad-print-validation.md) - Parametric sources, watertight geometry, clearances, print orientation
 
 # Guides
 

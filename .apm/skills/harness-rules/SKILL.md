@@ -62,6 +62,8 @@ v0.12.1 makes `evaluating-harness-behavior` consumer-aware: trace replay uses th
 
 v0.13.0 adds: hard invariants and enforcement authoring, planning/specification for non-trivial changes, data migration safety, and loop/cost budgets.
 
+v0.14.0 adds: safety-critical hardware prototypes, agentic CAD/print validation, and skills `reviewing-mains-hardware-prototype` and `validating-parametric-print-parts`.
+
 After substantial work in a **consumer** repo, use skill `harness2-improvement-proposal` to draft package improvements (Harness2 loop).
 
 All bundle text is English — see [English Language](references/english-language.md).

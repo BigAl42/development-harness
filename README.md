@@ -26,14 +26,14 @@ Details: [okf/concepts/harness-rules-model.md](okf/concepts/harness-rules-model.
 | Tier | Examples |
 |------|----------|
 | 1 Agent meta | English, instruction following, communication, context, agent principles |
-| 2 Engineering | Coding principles, quality gates, hard invariants, data migration safety, loop/cost budgets, domain logic first, integration path, CLI agent friendly, secrets and crypto hygiene |
+| 2 Engineering | Coding principles, quality gates, hard invariants, data migration safety, loop/cost budgets, domain logic first, integration path, CLI agent friendly, secrets/crypto, hardware safety, CAD print validation |
 | 3 Cross-product | Sharing/web push privacy, mobile web shell, DESIGN.md |
 | 4 UI patterns | View navigation/drilldowns, CRUD completeness, user action feedback |
 | 5 Process | Consumer integration, authoring project rules, OKF workflow, Harness2 proposals |
 
 Pin **one release tag** per consumer repo so agents stay consistent.
 
-## Harness rules (v0.13.0)
+## Harness rules (v0.14.0)
 
 | Harness Rule | File | APM `applyTo` (summary) |
 |--------------|------|-------------------------|
@@ -60,6 +60,8 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Integration Path Verification | `okf/harness-rules/integration-path-verification.md` | `**` |
 | CLI Agent Friendly | `okf/harness-rules/cli-agent-friendly.md` | CLI paths |
 | Secrets and Crypto Hygiene | `okf/harness-rules/secrets-and-crypto-hygiene.md` | env, deploy, `okf/security` |
+| Safety-Critical Hardware Prototypes | `okf/harness-rules/safety-critical-hardware-prototypes.md` | hardware / schematic / wiring / enclosure |
+| Agentic CAD and Print Validation | `okf/harness-rules/agentic-cad-print-validation.md` | CAD / STL / 3MF / STEP / enclosure |
 
 **Project rules** (domain, stack, commands) stay in the consumer repo. Pair via [Authoring Project Rules](okf/guides/authoring-project-rules.md). Product visual tokens live in the consumer’s root **`DESIGN.md`**.
 
@@ -94,6 +96,8 @@ Pin **one release tag** per consumer repo so agents stay consistent.
 | Skill: maintain package | `.apm/skills/harness-rules/` |
 | Skill: Harness2 proposal | `.apm/skills/harness2-improvement-proposal/` |
 | Skill: evaluate harness behavior | `.apm/skills/evaluating-harness-behavior/` |
+| Skill: mains hardware review | `.apm/skills/reviewing-mains-hardware-prototype/` |
+| Skill: print-part validation | `.apm/skills/validating-parametric-print-parts/` |
 
 All documentation in this package is **English**.
 
@@ -128,7 +132,7 @@ targets:
   - cursor
 dependencies:
   apm:
-    - BigAl42/development-harness#v0.13.0   # preferred: pin a release
+    - BigAl42/development-harness#v0.14.0   # preferred: pin a release
     # - BigAl42/development-harness#latest  # floating tip (moves on each release)
   mcp: []
 ```
