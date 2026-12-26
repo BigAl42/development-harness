@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.sculta,**/*.scad,**/*.stl,**/*.3mf,**/*.step,**/*.obj,**/*enclosure*,**/*cad*"
+applyTo: "**/*.sculta,**/*.scad,**/*.FCStd,**/*.fcstd,**/*.stl,**/*.3mf,**/*.step,**/*.obj,**/*enclosure*,**/*cad*"
 description: "Harness Rule: parametric CAD source, strict geometry validation, print orientation, reproducible exports, fit-test discipline"
 harnessRule: agentic-cad-print-validation
 source: okf/harness-rules/agentic-cad-print-validation.md

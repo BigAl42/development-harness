@@ -38,7 +38,7 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/cli-agent-friendly.md` | `cli-agent-friendly.instructions.md` | cli-agent-friendly | CLI paths |
 | `harness-rules/secrets-and-crypto-hygiene.md` | `secrets-and-crypto-hygiene.instructions.md` | secrets-and-crypto-hygiene | env, deploy, okf/security |
 | `harness-rules/safety-critical-hardware-prototypes.md` | `safety-critical-hardware-prototypes.instructions.md` | safety-critical-hardware-prototypes | hardware, schematic, wiring, PCB/KiCad, enclosure |
-| `harness-rules/agentic-cad-print-validation.md` | `agentic-cad-print-validation.instructions.md` | agentic-cad-print-validation | Sculta/OpenSCAD, STL/3MF/STEP/OBJ, enclosure/CAD |
+| `harness-rules/agentic-cad-print-validation.md` | `agentic-cad-print-validation.instructions.md` | agentic-cad-print-validation | Sculta/OpenSCAD/FreeCAD, STL/3MF/STEP/OBJ, enclosure/CAD |
 | `harness-rules/agent-principles.md` | `agent-principles.instructions.md` | agent-principles | `**` |
 | `guides/okf-v0.2-application.md` | `okf-v0.2-application.instructions.md` | okf-v0.2-application | `okf/**`, `.apm/**`, `apm.yml` |
 | `guides/consumer-integration.md` | `consumer-integration.instructions.md` | consumer-integration | `apm.yml`, lockfile, AGENTS, local rules |
