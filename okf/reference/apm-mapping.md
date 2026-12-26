@@ -37,6 +37,8 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `harness-rules/integration-path-verification.md` | `integration-path-verification.instructions.md` | integration-path-verification | `**` |
 | `harness-rules/cli-agent-friendly.md` | `cli-agent-friendly.instructions.md` | cli-agent-friendly | CLI paths |
 | `harness-rules/secrets-and-crypto-hygiene.md` | `secrets-and-crypto-hygiene.instructions.md` | secrets-and-crypto-hygiene | env, deploy, okf/security |
+| `harness-rules/safety-critical-hardware-prototypes.md` | `safety-critical-hardware-prototypes.instructions.md` | safety-critical-hardware-prototypes | hardware, schematic, wiring, PCB/KiCad, enclosure |
+| `harness-rules/agentic-cad-print-validation.md` | `agentic-cad-print-validation.instructions.md` | agentic-cad-print-validation | Sculta/OpenSCAD/FreeCAD, STL/3MF/STEP/OBJ, enclosure/CAD |
 | `harness-rules/agent-principles.md` | `agent-principles.instructions.md` | agent-principles | `**` |
 | `guides/okf-v0.2-application.md` | `okf-v0.2-application.instructions.md` | okf-v0.2-application | `okf/**`, `.apm/**`, `apm.yml` |
 | `guides/consumer-integration.md` | `consumer-integration.instructions.md` | consumer-integration | `apm.yml`, lockfile, AGENTS, local rules |
@@ -78,6 +80,8 @@ Harness rules live in `okf/harness-rules/`. APM instructions are the deployable 
 | `maintaining-living-project-summary` | `.apm/skills/maintaining-living-project-summary/` | Root architecture overview |
 | `building-skills-from-patterns` | `.apm/skills/building-skills-from-patterns/` | Encode repeated workflows |
 | `evaluating-harness-behavior` | `.apm/skills/evaluating-harness-behavior/` | Maintain eval scenarios, traces, budgets, enforcement classification |
+| `reviewing-mains-hardware-prototype` | `.apm/skills/reviewing-mains-hardware-prototype/` | Pre-build hazardous-energy prototype review |
+| `validating-parametric-print-parts` | `.apm/skills/validating-parametric-print-parts/` | Validate parametric CAD and 3D-print exports |
 | Agent engineering bundle | `.apm/skills/*` (see guide) | Debug, test, review, ship — [Agent Engineering Skills](/guides/agent-engineering-skills.md) |
 | Post-quantum readiness | `okf/guides/post-quantum-readiness.md` | Threat model, hybrid TLS phases |
 | Crypto inventory | `okf/guides/crypto-inventory-template.md` | Consumer `okf/security/` |

@@ -7,6 +7,10 @@ rules:
     mode: guidance
     mechanisms: [behavioral-evals]
     rationale: Autonomy and intent reasoning require judgment and cannot be reduced to a generic deterministic check.
+  agentic-cad-print-validation:
+    mode: partially-enforceable
+    mechanisms: [cad-validation-commands, artifact-inspection, behavioral-evals]
+    rationale: Geometry and export checks can be deterministic, but fit, material choice, and mechanical intent still require design judgment.
   cli-agent-friendly:
     mode: consumer-enforced
     mechanisms: [cli-contract-tests, consumer-ci]
@@ -79,6 +83,10 @@ rules:
     mode: partially-enforceable
     mechanisms: [secret-scanning, dependency-scanning, transport-config-review]
     rationale: Committed secrets and weak configuration are checkable; cryptographic design still needs expert review.
+  safety-critical-hardware-prototypes:
+    mode: partially-enforceable
+    mechanisms: [documentation-checklists, design-review, behavioral-evals, expert-review]
+    rationale: Documentation completeness and some protection-topology checks are deterministic, but hazardous-energy safety requires expert judgment.
   sharing-privacy:
     mode: consumer-enforced
     mechanisms: [rbac-tests, api-contract-tests, consumer-ci]

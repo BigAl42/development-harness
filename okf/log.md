@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-12-26 (v0.14.0)
+
+* **Release v0.14.0**: add [Safety-Critical Hardware Prototypes](/harness-rules/safety-critical-hardware-prototypes.md), [Agentic CAD and Print Validation](/harness-rules/agentic-cad-print-validation.md), and skills `reviewing-mains-hardware-prototype` and `validating-parametric-print-parts`, derived from the 230 V printed-enclosure prototype workflow.
+
 ## 2026-12-24 (v0.13.0)
 
 * **Release v0.13.0**: add [Hard Invariants](/harness-rules/hard-invariants.md) with skill `authoring-invariants`, skill `planning-and-specifying-changes`, [Data Migration Safety](/harness-rules/data-migration-safety.md), and [Loop and Cost Budgets](/harness-rules/loop-and-cost-budgets.md); sharpen `grinding-until-pass` with earlier stall detection.
